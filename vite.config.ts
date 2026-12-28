@@ -1,4 +1,5 @@
 /// <reference types="vite-plus" />
+import { registerHooks } from 'node:module';
 import { defineConfig, lazyPlugins, type PluginOption } from 'vite-plus';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -13,10 +14,27 @@ import { testConfig } from './vite-test.config.ts';
 // Neither needs the adapter, so leave it out for both.
 const useAdapter = !process.env.VITEST && process.env.TERRAZZO_BUILD_ACTIVE !== '1';
 
+// `vp preview` runs the built server in Node, which can't load the Worker
+// runtime's `cloudflare:workers` module. Back it with `process.env` there.
+function previewWorkerEnv(): PluginOption {
+  return {
+    name: 'preview-worker-env',
+    configurePreviewServer() {
+      registerHooks({
+        resolve: (specifier, context, nextResolve) =>
+          specifier === 'cloudflare:workers'
+            ? { url: 'data:text/javascript,export const env = process.env', shortCircuit: true }
+            : nextResolve(specifier, context),
+      });
+    },
+  };
+}
+
 function appPlugins(): PluginOption[] {
   return [
     terrazzo() as PluginOption,
     enhancedImages() as PluginOption,
+    previewWorkerEnv(),
     sveltekit({
       compilerOptions: {
         // Force runes mode for the project, except for libraries. Can be removed in Svelte 6.
@@ -29,6 +47,10 @@ function appPlugins(): PluginOption[] {
       // Inline only tiny component styles without putting shared or route CSS
       // in every HTML response.
       inlineStyleThreshold: 1_000,
+      // Puts the CSS first in the preload order for Worker-rendered pages. As
+      // <link> elements, the script preloads come ahead of the stylesheets and
+      // delay /contact/'s first paint.
+      output: { linkHeaderPreload: true },
       // 'auto' resolves to hash-based CSP for prerendered pages (everything
       // today) and nonce-based CSP for any route rendered per-request in the
       // future (the contact form action). Nonces alone can't work here: kit
