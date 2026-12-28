@@ -4,7 +4,7 @@ Andrew Pucci's public portfolio site. The app is built with SvelteKit and deploy
 
 ## Tech Stack
 
-- SvelteKit 2 with `adapter-cloudflare`
+- SvelteKit 3 with `adapter-cloudflare`
 - Svelte 5
 - TypeScript-first application and tooling
 - Storybook 10

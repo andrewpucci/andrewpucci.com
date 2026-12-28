@@ -1,6 +1,6 @@
-import { cards } from '$lib/content/cards';
-import { author } from '$lib/content/author';
-import { escapeXml } from '$lib/utils/xml';
+import { cards } from '#lib/content/cards.ts';
+import { author } from '#lib/content/author.ts';
+import { escapeXml } from '#lib/utils/xml.ts';
 
 // Redundant with the root +layout.ts's prerender = true, kept for
 // self-documentation: this route's content is entirely build-time-known.

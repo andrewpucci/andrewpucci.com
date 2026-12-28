@@ -22,7 +22,7 @@ The Vite+ test block remains in `vite.config.ts`, as Vite+ recommends, but it is
 
 All browser-focused workflows support `workflow_dispatch`. Dependency-only or other exceptional changes that might affect generated output must be dispatched manually before merge. They are not automatically selected by changed-file filters.
 
-Cloudflare Pages build watch paths must be configured separately in the Pages dashboard. Include `src/*`, `static/*`, `tokens/*`, `terrazzo.config.ts`, `vite-plugin-terrazzo.ts`, `svelte.config.ts`, `vite.config.ts`, `wrangler.jsonc`, `package.json`, and `package-lock.json`. The package files stay included there because a production deployment must rebuild after any resolved dependency change, even though dependency-only changes do not automatically run browser CI.
+Cloudflare Pages build watch paths must be configured separately in the Pages dashboard. Include `src/*`, `static/*`, `tokens/*`, `terrazzo.config.ts`, `vite-plugin-terrazzo.ts`, `vite.config.ts`, `wrangler.jsonc`, `package.json`, and `package-lock.json`. The package files stay included there because a production deployment must rebuild after any resolved dependency change, even though dependency-only changes do not automatically run browser CI.
 
 ## Alternatives considered
 

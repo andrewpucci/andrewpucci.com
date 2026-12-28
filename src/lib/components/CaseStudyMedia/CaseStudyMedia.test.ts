@@ -23,7 +23,7 @@ describe('CaseStudyMedia', () => {
 
   it('supports expandable media without requiring every page to import ExpandableImage directly', () => {
     expect(source).toContain(
-      "import ExpandableImage from '$lib/components/ExpandableImage/ExpandableImage.svelte';"
+      "import ExpandableImage from '#lib/components/ExpandableImage/ExpandableImage.svelte';"
     );
     expect(source).toContain('{#if expandable}');
     expect(source).toContain('<ExpandableImage {src} {alt} />');

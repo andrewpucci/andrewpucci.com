@@ -29,10 +29,10 @@
 </script>
 
 <script>
-  import figure1_thumb from "$lib/assets/img/archive/figure1-thumb.png?enhanced";
-  import figure2 from "$lib/assets/img/archive/figure2.png?enhanced";
-  import figure3 from "$lib/assets/img/archive/figure3.png?enhanced";
-  import figure4 from "$lib/assets/img/archive/figure4.png?enhanced";
+  import figure1_thumb from "#lib/assets/img/archive/figure1-thumb.png?enhanced";
+  import figure2 from "#lib/assets/img/archive/figure2.png?enhanced";
+  import figure3 from "#lib/assets/img/archive/figure3.png?enhanced";
+  import figure4 from "#lib/assets/img/archive/figure4.png?enhanced";
 </script>
 
 ### Goals of Testing

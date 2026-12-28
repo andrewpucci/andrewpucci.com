@@ -23,7 +23,7 @@ The site has two types of content with different needs. Resume entries, speaking
 
 ## Consequences
 
-- MDsvex is added as a preprocessor in `svelte.config.js`. Case study pages use the `.svx` or `.md` extension depending on whether they embed components.
+- MDsvex is added as a preprocessor in the `sveltekit()` options in `vite.config.ts`. Case study pages use the `.svx` or `.md` extension depending on whether they embed components.
 - `import.meta.glob()` loads structured Markdown files at build time. Frontmatter is typed against TypeScript interfaces in `src/lib/types/`.
 - Any component in `src/lib/` can be imported and rendered inside a case study page. This is the main payoff of choosing MDsvex over plain Markdown.
 - Resume entries and other structured data stay simple: one Markdown file per entry, frontmatter fields match the TypeScript interface.

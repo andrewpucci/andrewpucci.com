@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { cards } from '$lib/content/cards';
+import { cards } from '#lib/content/cards.ts';
 import { GET } from './+server';
 
 describe('GET /sitemap.xml', () => {

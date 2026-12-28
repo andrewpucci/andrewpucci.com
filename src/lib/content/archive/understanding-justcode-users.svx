@@ -39,9 +39,9 @@
 </script>
 
 <script>
-  import justcode_freeformtextanalysis from "$lib/assets/img/archive/justcode-freeformtextanalysis.jpg?enhanced";
-  import justcode_telerikprofile from "$lib/assets/img/archive/justcode-telerikprofile.png?enhanced";
-  import justcode_vampanel from "$lib/assets/img/archive/justcode-vampanel.png?enhanced";
+  import justcode_freeformtextanalysis from "#lib/assets/img/archive/justcode-freeformtextanalysis.jpg?enhanced";
+  import justcode_telerikprofile from "#lib/assets/img/archive/justcode-telerikprofile.png?enhanced";
+  import justcode_vampanel from "#lib/assets/img/archive/justcode-vampanel.png?enhanced";
 </script>
 
 ## Challenge

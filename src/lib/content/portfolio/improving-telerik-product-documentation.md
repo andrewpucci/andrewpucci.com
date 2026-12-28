@@ -22,8 +22,8 @@
 </script>
 
 <script>
-  import CaseStudyMedia from '$lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
-  import CaseStudyMediaGallery from '$lib/components/CaseStudyMedia/CaseStudyMediaGallery.svelte';
+  import CaseStudyMedia from '#lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
+  import CaseStudyMediaGallery from '#lib/components/CaseStudyMedia/CaseStudyMediaGallery.svelte';
 </script>
 
 <p class="lead">This case study focuses on how Telerik's support and documentation experience could better help customers answer common product questions on their own.</p>

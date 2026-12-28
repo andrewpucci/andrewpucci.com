@@ -1,6 +1,6 @@
 <script lang="ts">
-  import PortfolioCard from '$lib/components/PortfolioCard/PortfolioCard.svelte';
-  import { cards } from '$lib/content/cards';
+  import PortfolioCard from '#lib/components/PortfolioCard/PortfolioCard.svelte';
+  import { cards } from '#lib/content/cards.ts';
 </script>
 
 <svelte:head>

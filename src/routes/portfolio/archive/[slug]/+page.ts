@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getArchiveCaseStudy, getArchiveCaseStudySlugs } from '$lib/content/archive';
+import { getArchiveCaseStudy, getArchiveCaseStudySlugs } from '#lib/content/archive.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const entries: EntryGenerator = () =>

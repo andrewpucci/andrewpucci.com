@@ -2,7 +2,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf';
   import { within } from 'storybook/test';
   import EntryList from './EntryList.svelte';
-  import type { ResumeEntryData } from '$lib/types/resume';
+  import type { ResumeEntryData } from '#lib/types/resume.ts';
 
   const entries: ResumeEntryData[] = [
     {

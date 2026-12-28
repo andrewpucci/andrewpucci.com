@@ -1,6 +1,6 @@
 <script lang="ts">
   import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-svelte-runes';
-  import { author } from '$lib/content/author';
+  import { author } from '#lib/content/author.ts';
 
   const socialIcons: Record<string, typeof IconBrandGithub> = {
     Github: IconBrandGithub,

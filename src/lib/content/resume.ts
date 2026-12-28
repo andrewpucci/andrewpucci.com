@@ -1,6 +1,6 @@
 import { marked } from 'marked';
-import { parseFrontmatter } from '$lib/utils/frontmatter';
-import type { ResumeEntryData } from '$lib/types/resume';
+import { parseFrontmatter } from '#lib/utils/frontmatter.ts';
+import type { ResumeEntryData } from '#lib/types/resume.ts';
 
 type RawResumeFrontmatter = {
   title: string;

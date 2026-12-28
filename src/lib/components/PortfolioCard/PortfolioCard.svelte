@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Card from '$lib/components/Card/Card.svelte';
-  import type { PortfolioCardData } from '$lib/types/portfolio';
-  import { portfolioImage } from '$lib/utils/portfolio-images';
+  import Card from '#lib/components/Card/Card.svelte';
+  import type { PortfolioCardData } from '#lib/types/portfolio.ts';
+  import { portfolioImage } from '#lib/utils/portfolio-images.ts';
 
   interface Props extends PortfolioCardData {
     imageLoading?: 'eager' | 'lazy';
