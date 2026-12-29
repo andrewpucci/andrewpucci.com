@@ -39,3 +39,7 @@ The relative allowance is `max(250ms, base LCP × 10%)`. The fixed floor avoids 
 - A material improvement becomes the next comparison baseline automatically after merge; no committed performance snapshot needs maintenance.
 - Production p75 data must be reviewed separately. Passing CI does not by itself prove the production Core Web Vitals objective is met.
 - This ADR supersedes ADR-0001 and ADR-0010 only where they describe absolute Lighthouse LCP as a merge gate. Their other usability and testing decisions remain accepted.
+
+## Amendments
+
+- **The synthetic gates measure first-party performance only (2026-12-29).** `scripts/lighthouse.ts` blocks Turnstile (`challenges.cloudflare.com`). The audit of the current commit fails if Turnstile answers anyway or if any other off-origin request is made; the baseline audit only warns. Lighthouse loads each page unthrottled and then simulates a slow connection. Depending on when Turnstile's iframe of about 310 KB loaded, that simulation sometimes counted it as blocking first paint, which moved `/contact/` between roughly 2.4s and 4.2s LCP on the same site code. The browser never waited for it: with throttling applied to the real page load, first paint was the same with and without Turnstile. The thresholds are unchanged. The accepted cost is that CI no longer sees Turnstile's own effect on the page, including the small layout shift when the widget appears, so field data and manual audits must cover it.
