@@ -83,7 +83,8 @@ amends an approved spec, or changes CI.
     `docs/specs/SPEC-adoption-self.md`, in the shared repository.
   - Depends on: nothing.
 
-- [ ] **Task 2: Get the audit fix onto `main` (maintainer)**
+- [x] **Task 2: Get the audit fix onto `main` (maintainer)**
+  - Done 2026-12-29 UTC: PR #327 merged as `3db47dc9125eb7c6fa4d24799ea74b96e1e25dda`.
   - Acceptance: [PR #327][pr327] or another fix is merged, and `Run Tests` passes on
     the resulting `main`. The cause of PR #327's failing, non-required
     `Performance regression` check is known before it merges.
