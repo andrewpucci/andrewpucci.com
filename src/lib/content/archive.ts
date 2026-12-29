@@ -1,5 +1,5 @@
 import type { Component } from 'svelte';
-import type { CaseStudyMetadata } from '$lib/types/case-study';
+import type { CaseStudyMetadata } from '#lib/types/case-study.ts';
 
 export interface ArchiveCaseStudy {
   Component: Component;

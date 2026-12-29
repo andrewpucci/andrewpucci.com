@@ -30,3 +30,7 @@ Deploy to Cloudflare Pages via `adapter-cloudflare`. Handle the contact form wit
 - Rate limiting is enforced in the Worker independently of the email provider. Excessive requests from a single IP are rejected before they reach the email delivery step.
 - Email delivery is handled by a transactional email provider via API call inside the Worker. Credentials are environment variables in the Cloudflare dashboard, not in the repo.
 - HTTP security headers are configured via a `_headers` file in the Cloudflare Pages output. See ADR-0003 for the full header policy.
+
+## Amendments
+
+- **`@sveltejs/adapter-cloudflare` stays on 8.x while the site is on Pages.** Version 9 removed Cloudflare Pages support ([changelog](https://github.com/sveltejs/kit/blob/main/packages/adapter-cloudflare/CHANGELOG.md), read 2026-12-28). Dependabot ignores 9 and later. Moving past 8.x means migrating from Pages to Workers, which needs its own decision.

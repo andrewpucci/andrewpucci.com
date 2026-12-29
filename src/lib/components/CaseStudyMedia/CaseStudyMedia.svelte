@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ExpandableImage from '$lib/components/ExpandableImage/ExpandableImage.svelte';
+  import ExpandableImage from '#lib/components/ExpandableImage/ExpandableImage.svelte';
 
   interface Props {
     src: string;

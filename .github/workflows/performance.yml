@@ -17,7 +17,6 @@ on:
       - 'scripts/lighthouse.ts'
       - 'scripts/lighthouse-regression.ts'
       - 'playwright.config.ts'
-      - 'svelte.config.ts'
       - 'vite.config.ts'
       - 'wrangler.jsonc'
   pull_request:
@@ -36,7 +35,6 @@ on:
       - 'scripts/lighthouse.ts'
       - 'scripts/lighthouse-regression.ts'
       - 'playwright.config.ts'
-      - 'svelte.config.ts'
       - 'vite.config.ts'
       - 'wrangler.jsonc'
   workflow_dispatch:

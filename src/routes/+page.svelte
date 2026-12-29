@@ -1,13 +1,12 @@
 <script lang="ts">
   import { MediaQuery } from 'svelte/reactivity';
   import { IconCode, IconHeart, IconUsers } from '@tabler/icons-svelte-runes';
-  import Carousel from '$lib/components/Carousel/Carousel.svelte';
-  import PortfolioCard from '$lib/components/PortfolioCard/PortfolioCard.svelte';
-  import TestimonialQuote from '$lib/components/TestimonialQuote/TestimonialQuote.svelte';
-  import { cards } from '$lib/content/cards';
-  import heroSrc from '$lib/assets/img/background.jpg?enhanced';
-  import jaxAvatar from '$lib/assets/img/jaxheinzen.jpg?enhanced';
-  import nondiniAvatar from '$lib/assets/img/nondininaqui.jpg?enhanced';
+  import Carousel from '#lib/components/Carousel/Carousel.svelte';
+  import PortfolioCard from '#lib/components/PortfolioCard/PortfolioCard.svelte';
+  import TestimonialQuote from '#lib/components/TestimonialQuote/TestimonialQuote.svelte';
+  import { cards } from '#lib/content/cards.ts';
+  import jaxAvatar from '#lib/assets/img/jaxheinzen.jpg?enhanced';
+  import nondiniAvatar from '#lib/assets/img/nondininaqui.jpg?enhanced';
 
   // Matches the 1/2/3-column breakpoints already used by portfolio/+page.svelte's
   // .grid for the same cards. MediaQuery's `current` is only known once mounted in
@@ -28,7 +27,14 @@
 </svelte:head>
 
 <section class="hero">
-  <enhanced:img class="image" src={heroSrc} alt="" sizes="720px" fetchpriority="high" />
+  <!-- Low quality on purpose: the blur and fade hide it, and this is the page's LCP element. -->
+  <enhanced:img
+    class="image"
+    src="#lib/assets/img/background.jpg?quality=20"
+    alt=""
+    sizes="720px"
+    fetchpriority="high"
+  />
   <h1 class="headline">
     <span>Hi, I'm Andrew. I grow teams who build engaging, usable, and accessible products.</span>
   </h1>

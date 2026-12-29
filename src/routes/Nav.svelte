@@ -3,9 +3,9 @@
   import { afterNavigate } from '$app/navigation';
   import { Collapsible, DropdownMenu } from 'bits-ui';
   import { IconDownload, IconMenu2, IconMinus, IconPlus } from '@tabler/icons-svelte-runes';
-  import Button from '$lib/components/Button/Button.svelte';
-  import { cards } from '$lib/content/cards';
-  import avatarSrc from '$lib/assets/img/avatar.png?enhanced';
+  import Button from '#lib/components/Button/Button.svelte';
+  import { cards } from '#lib/content/cards.ts';
+  import avatarSrc from '#lib/assets/img/avatar.png?enhanced';
 
   type PortfolioLink = {
     href: string;

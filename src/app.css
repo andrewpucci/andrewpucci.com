@@ -1,6 +1,6 @@
 @layer reset, tokens, base, components, utilities;
 
-@import '$lib/tokens/tokens.css' layer(tokens);
+@import './lib/tokens/tokens.css' layer(tokens);
 
 /* Preloading in +layout makes this available for the initial render on the
    common path. `optional` keeps the metric-matched fallback in place when a

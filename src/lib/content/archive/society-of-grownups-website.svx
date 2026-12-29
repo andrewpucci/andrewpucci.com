@@ -48,11 +48,11 @@
 </script>
 
 <script>
-  import sog_1 from "$lib/assets/img/archive/sog-1.png?enhanced";
-  import sog_2 from "$lib/assets/img/archive/sog-2.png?enhanced";
-  import sog_3 from "$lib/assets/img/archive/sog-3.png?enhanced";
-  import sog_4 from "$lib/assets/img/archive/sog-4.png?enhanced";
-  import sog_5 from "$lib/assets/img/archive/sog-5.png?enhanced";
+  import sog_1 from "#lib/assets/img/archive/sog-1.png?enhanced";
+  import sog_2 from "#lib/assets/img/archive/sog-2.png?enhanced";
+  import sog_3 from "#lib/assets/img/archive/sog-3.png?enhanced";
+  import sog_4 from "#lib/assets/img/archive/sog-4.png?enhanced";
+  import sog_5 from "#lib/assets/img/archive/sog-5.png?enhanced";
 </script>
 
 ## Challenge

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-SvelteKit 2 with `adapter-cloudflare`, Svelte 5, TypeScript-first. Deployed to Cloudflare Pages, with a Workers runtime for the contact form. Terrazzo builds DTCG-format design tokens into CSS custom properties. Storybook 10 for component development; Vitest and Playwright for testing.
+SvelteKit 3 with `adapter-cloudflare`, Svelte 5, TypeScript-first. Deployed to Cloudflare Pages, with a Workers runtime for the contact form. Terrazzo builds DTCG-format design tokens into CSS custom properties. Storybook 10 for component development; Vitest and Playwright for testing.
 
 ## Register
 

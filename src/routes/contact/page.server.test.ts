@@ -1,12 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 import fc from 'fast-check';
-import { checkRateLimit } from '$lib/server/rate-limiter';
+import { env } from 'cloudflare:workers';
+import { checkRateLimit } from '#lib/server/rate-limiter.ts';
 import { actions, load } from './+page.server';
 
-vi.mock('$lib/server/rate-limiter', () => ({
+vi.mock('#lib/server/rate-limiter.ts', () => ({
   checkRateLimit: vi.fn(),
 }));
 
+// Aliased to test-utils/cloudflare-workers.ts, whose `env` starts empty.
+const workerEnv = env as unknown as Record<string, unknown>;
 const checkRateLimitMock = vi.mocked(checkRateLimit);
 
 function makeFormData(fields: Record<string, string>): FormData {
@@ -15,12 +18,11 @@ function makeFormData(fields: Record<string, string>): FormData {
   return data;
 }
 
-function makeEvent(fields: Record<string, string>, platform?: App.Platform) {
+function makeEvent(fields: Record<string, string>) {
   return {
     request: {
       formData: async () => makeFormData(fields),
     } as unknown as Request,
-    platform,
     getClientAddress: () => '203.0.113.1',
   } as Parameters<NonNullable<typeof actions.default>>[0];
 }
@@ -49,21 +51,23 @@ const overlongNonWhitespaceMessage = fc
   .array(fc.constantFrom('a', 'b', 'c', '1', '-', '_'), { minLength: 5001, maxLength: 5500 })
   .map((characters) => characters.join(''));
 
-function makePlatform(overrides: Partial<App.Platform['env']> = {}): App.Platform {
-  return {
-    env: {
-      // checkRateLimit is mocked above, so this stub is never actually read.
-      CONTACT_FORM_RATE_LIMITER: {} as KVNamespace,
-      PUBLIC_TURNSTILE_SITE_KEY: ' site-key ',
-      TURNSTILE_HOSTNAMES: 'allowed.example.test',
-      TURNSTILE_SECRET: 'secret',
-      RESEND_API_KEY: 're_test',
-      CONTACT_TO_EMAIL: 'hi@andrewpucci.com',
-      CONTACT_FROM_EMAIL: 'contact@andrewpucci.com',
-      ...overrides,
-    },
-  } as unknown as App.Platform;
+function setWorkerEnv(overrides: Record<string, string> = {}) {
+  Object.assign(workerEnv, {
+    // checkRateLimit is mocked above, so this stub is never actually read.
+    CONTACT_FORM_RATE_LIMITER: {},
+    PUBLIC_TURNSTILE_SITE_KEY: ' site-key ',
+    TURNSTILE_HOSTNAMES: 'allowed.example.test',
+    TURNSTILE_SECRET: 'secret',
+    RESEND_API_KEY: 're_test',
+    CONTACT_TO_EMAIL: 'hi@andrewpucci.com',
+    CONTACT_FROM_EMAIL: 'contact@andrewpucci.com',
+    ...overrides,
+  });
 }
+
+beforeEach(() => {
+  for (const key of Object.keys(workerEnv)) delete workerEnv[key];
+});
 
 describe('contact form action: validation', () => {
   it('rejects an empty submission and preserves (empty) values', async () => {
@@ -161,7 +165,8 @@ describe('contact form action: validation', () => {
 
 describe('contact form page load', () => {
   it('reads the Turnstile site key from the Cloudflare runtime env', async () => {
-    const data = (await load({ platform: makePlatform() } as Parameters<typeof load>[0])) as {
+    setWorkerEnv();
+    const data = (await load({} as Parameters<typeof load>[0])) as {
       turnstileSiteKey: string;
     };
     expect(data.turnstileSiteKey).toBe('site-key');
@@ -177,16 +182,15 @@ describe('contact form action: server-side checks', () => {
     checkRateLimitMock.mockResolvedValue({ success: true });
   });
 
-  it('fails with 500 when platform.env is unavailable', async () => {
-    const result = await actions.default!(makeEvent(validFields, undefined));
+  it('fails with 500 when the runtime bindings are unavailable', async () => {
+    const result = await actions.default!(makeEvent(validFields));
     expect(result?.status).toBe(500);
     expect(result?.data?.errors).toEqual({ form: 'Server misconfiguration.' });
   });
 
   it('fails with 500 when a required runtime value is blank', async () => {
-    const result = await actions.default!(
-      makeEvent(validFields, makePlatform({ CONTACT_FROM_EMAIL: '   ' }))
-    );
+    setWorkerEnv({ CONTACT_FROM_EMAIL: '   ' });
+    const result = await actions.default!(makeEvent(validFields));
     expect(result?.status).toBe(500);
     expect(result?.data?.errors).toEqual({ form: 'Server misconfiguration.' });
     expect(consoleErrorSpy).toHaveBeenCalledWith('Missing contact form runtime config');
@@ -194,8 +198,8 @@ describe('contact form action: server-side checks', () => {
 
   it('fails with 429 when the rate limiter rejects the request', async () => {
     checkRateLimitMock.mockResolvedValue({ success: false });
-    const platform = makePlatform();
-    const result = await actions.default!(makeEvent(validFields, platform));
+    setWorkerEnv();
+    const result = await actions.default!(makeEvent(validFields));
     expect(result?.status).toBe(429);
     expect(result?.data?.errors?.form).toMatch(/too many requests/i);
   });
@@ -204,15 +208,15 @@ describe('contact form action: server-side checks', () => {
     // A KV outage shouldn't block legitimate submissions -- rate limiting
     // is defense-in-depth behind Turnstile, not the primary abuse control.
     checkRateLimitMock.mockRejectedValue(new Error('KV unavailable'));
-    const platform = makePlatform();
-    const result = await actions.default!(makeEvent(validFields, platform));
+    setWorkerEnv();
+    const result = await actions.default!(makeEvent(validFields));
     expect(result?.status).toBe(400);
     expect(result?.data?.errors?.form).toMatch(/verification failed/i);
   });
 
   it('fails with 400 when no Turnstile token is present', async () => {
-    const platform = makePlatform();
-    const result = await actions.default!(makeEvent(validFields, platform));
+    setWorkerEnv();
+    const result = await actions.default!(makeEvent(validFields));
     expect(result?.status).toBe(400);
     expect(result?.data?.errors?.form).toMatch(/verification failed/i);
   });
@@ -240,9 +244,9 @@ describe('contact form action: Turnstile + Resend', () => {
         hostname: 'preview.example.test',
       }),
     });
-    const platform = makePlatform();
+    setWorkerEnv();
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, platform)
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
     expect(result?.status).toBe(400);
     expect(result?.data?.errors?.form).toMatch(/verification failed/i);
@@ -261,8 +265,9 @@ describe('contact form action: Turnstile + Resend', () => {
     fetchMock.mockResolvedValueOnce({
       json: async () => ({ ...validTurnstileResponse, action: 'newsletter-signup' }),
     });
+    setWorkerEnv();
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, makePlatform())
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
 
     expect(result?.status).toBe(400);
@@ -274,8 +279,9 @@ describe('contact form action: Turnstile + Resend', () => {
     fetchMock.mockResolvedValueOnce({
       json: async () => ({ ...validTurnstileResponse, hostname: 'attacker.example' }),
     });
+    setWorkerEnv();
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, makePlatform())
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
 
     expect(result?.status).toBe(400);
@@ -285,8 +291,9 @@ describe('contact form action: Turnstile + Resend', () => {
 
   it('fails with 400 when Siteverify cannot be reached', async () => {
     fetchMock.mockRejectedValueOnce(new Error('network unavailable'));
+    setWorkerEnv();
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, makePlatform())
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
 
     expect(result?.status).toBe(400);
@@ -311,9 +318,9 @@ describe('contact form action: Turnstile + Resend', () => {
           statusCode: 403,
         }),
       });
-    const platform = makePlatform();
+    setWorkerEnv();
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, platform)
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
     expect(result?.status).toBe(502);
     expect(result?.data?.errors?.form).toMatch(/could not send/i);
@@ -348,10 +355,10 @@ describe('contact form action: Turnstile + Resend', () => {
         },
         text: async () => 'upstream unavailable',
       });
-    const platform = makePlatform();
+    setWorkerEnv();
 
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, platform)
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
 
     expect(result?.status).toBe(502);
@@ -380,10 +387,10 @@ describe('contact form action: Turnstile + Resend', () => {
         },
         text: async () => '   ',
       });
-    const platform = makePlatform();
+    setWorkerEnv();
 
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, platform)
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
 
     expect(result?.status).toBe(502);
@@ -401,7 +408,7 @@ describe('contact form action: Turnstile + Resend', () => {
     fetchMock
       .mockResolvedValueOnce({ json: async () => validTurnstileResponse })
       .mockResolvedValueOnce({ ok: true });
-    const platform = makePlatform({
+    setWorkerEnv({
       CONTACT_FROM_EMAIL: ' contact@andrewpucci.com ',
       CONTACT_TO_EMAIL: ' hi@andrewpucci.com ',
       RESEND_API_KEY: ' re_test ',
@@ -409,7 +416,7 @@ describe('contact form action: Turnstile + Resend', () => {
     });
 
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, platform)
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
 
     expect(result).toEqual({ success: true });
@@ -442,9 +449,9 @@ describe('contact form action: Turnstile + Resend', () => {
     fetchMock
       .mockResolvedValueOnce({ json: async () => validTurnstileResponse })
       .mockResolvedValueOnce({ ok: true });
-    const platform = makePlatform();
+    setWorkerEnv();
     const result = await actions.default!(
-      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' }, platform)
+      makeEvent({ ...validFields, 'cf-turnstile-response': 'token' })
     );
     expect(result).toEqual({ success: true });
     expect(fetchMock).toHaveBeenNthCalledWith(

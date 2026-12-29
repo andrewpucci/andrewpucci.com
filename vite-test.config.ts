@@ -44,6 +44,11 @@ export const testConfig: TestUserConfig = {
     // behavior is tested by Storybook `play()` functions, below.
     {
       extends: './vite.config.ts',
+      resolve: {
+        alias: {
+          'cloudflare:workers': path.join(dirname, 'test-utils/cloudflare-workers.ts'),
+        },
+      },
       test: {
         name: 'server',
         environment: 'happy-dom',

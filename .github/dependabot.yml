@@ -40,6 +40,10 @@ updates:
       - dependency-name: vite-plus
         versions:
           - '>=0.3.0'
+      # Version 9 removed Cloudflare Pages support. See ADR-0005.
+      - dependency-name: '@sveltejs/adapter-cloudflare'
+        versions:
+          - '>=9.0.0'
     commit-message:
       prefix: chore
       prefix-development: chore
