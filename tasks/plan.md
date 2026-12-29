@@ -67,7 +67,9 @@ amends an approved spec, or changes CI.
 
 ### Phase 1: Clear the way
 
-- [ ] **Task 1: Allow one App in several named repositories (L)**
+- [x] **Task 1: Allow one App in several named repositories (L)**
+  - Done 2026-12-29 UTC: [dependency-update-advisor PR 681][pr681] merged, and
+    issue #316 matches it.
   - Acceptance: In the shared repository, the setup guide, requirement 4 of
     `SPEC-repo-adoption.md`, and the App-scope statements in
     `SPEC-adoption-self.md` permit an App installed on explicitly selected consumer
@@ -90,7 +92,9 @@ amends an approved spec, or changes CI.
   - Files: none in this plan. The work belongs to PR #327.
   - Depends on: nothing.
 
-- [ ] **Task 3: Give this repository access to the App (maintainer)**
+- [x] **Task 3: Give this repository access to the App (maintainer)**
+  - Done 2026-12-29 UTC: the maintainer confirmed the App's selected repositories and
+    permissions, and the three secret names exist.
   - Acceptance: The App is installed only on the intended repositories, with write
     access to issues, pull requests, and commit statuses, and read access to
     metadata. This repository has its own key. `llm_api_key`,
@@ -232,3 +236,4 @@ needs its own yes.
 
 [issue]: https://github.com/andrewpucci/andrewpucci.com/issues/316
 [pr327]: https://github.com/andrewpucci/andrewpucci.com/pull/327
+[pr681]: https://github.com/andrewpucci/dependency-update-advisor/pull/681
