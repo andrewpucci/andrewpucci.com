@@ -1,5 +1,9 @@
 # Spec: Dependabot review policy — 2026-09-06
 
+**Amended 2026-12-28:** the maintainer approved flagging license changes in the
+[shared reviewer](SPEC-shared-reviewer-adoption.md). This spec's reviewer keeps
+license metadata informational until it is retired.
+
 ## Objective
 
 Apply deterministic, evidence-based constraints before the model writes an advisory verdict. This prevents a fluent summary from upgrading incomplete evidence or known risk into an unqualified merge recommendation.
@@ -42,17 +46,17 @@ Use immutable result objects, stable finding IDs, and explicit verdict precedenc
 3. Treat a verified unresolved vulnerability affecting the proposed version as follows: critical/high → `do_not_merge`; moderate/low or unscored → `merge_with_followups`. Findings must contain the advisory URL, severity when available, affected range/status when available, remediation, and validation steps.
 4. Produce a `merge_with_followups` finding for verified compatibility uncertainty, including runtime/engine mismatch, incompatible peer requirement, deprecated workflow input, or a range-proven migration/codemod. Escalate to `do_not_merge` only when supplied evidence proves that the current trusted context is incompatible.
 5. Merge package results using strict precedence: `do_not_merge` > `merge_with_followups` > `merge`.
-6. Keep license metadata informational; no license may change a verdict until an explicit repository license policy is approved.
+6. Keep license metadata informational in this reviewer; no license may change its verdict. In the shared reviewer, a changed license identifier produces `merge_with_followups`, as [approved for its adoption](SPEC-shared-reviewer-adoption.md#decisions).
 7. Give the model only policy findings that are validated against supplied source/context URLs. The model cannot invent a blocker or remove a policy finding.
 
 ## Testing Strategy
 
-Use table-driven unit tests for verdict precedence, missing evidence, each vulnerability severity, unscored advisories, compatibility uncertainty, proven incompatibility, codemods, and informational licenses. Add schema tests rejecting unverifiable policy findings.
+Use table-driven unit tests for verdict precedence, missing evidence, each vulnerability severity, unscored advisories, compatibility uncertainty, proven incompatibility, codemods, and informational licenses in this reviewer. Add schema tests rejecting unverifiable policy findings.
 
 ## Boundaries
 
 - Always: make verdict constraints deterministic and source-backed.
-- Ask first: change risk thresholds, introduce license enforcement, or make a policy rule authoritative outside this workflow.
+- Ask first: change risk thresholds, introduce license enforcement beyond the shared reviewer's `merge_with_followups`, or make a policy rule authoritative outside this workflow.
 - Never: allow model prose alone to produce a risk finding or an unqualified `merge` when policy caps it.
 
 ## Success Criteria
@@ -64,4 +68,4 @@ Use table-driven unit tests for verdict precedence, missing evidence, each vulne
 
 ## Open Questions
 
-None. Severity thresholds and license non-enforcement are approved scope decisions.
+None. Severity thresholds are approved scope decisions. So is license handling: informational in this reviewer, and a follow-up in the shared one.

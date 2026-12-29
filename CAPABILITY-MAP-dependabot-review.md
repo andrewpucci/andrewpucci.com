@@ -26,4 +26,4 @@ Build order: `evidence-collection` and `repository-context` → `review-policy` 
 
 - Repeating, gating on, or reporting GitHub CI status.
 - Executing package code, PR code, migrations, codemods, or arbitrary commands.
-- Adding a license policy; license metadata may remain informational until a repository policy exists.
+- Adding a license policy to this reviewer, where license metadata stays informational. The [shared reviewer](SPEC-shared-reviewer-adoption.md#decisions) flags a changed license for follow-up.
