@@ -7,7 +7,7 @@ Andrew Pucci's public portfolio site. The app is built with SvelteKit and deploy
 - SvelteKit 3 with `adapter-cloudflare`
 - Svelte 5
 - TypeScript-first application and tooling
-- Storybook 10
+- Storybook
 - Vitest and Playwright
 - Terrazzo design tokens
 - Cloudflare Pages + Workers runtime for the contact form
