@@ -100,6 +100,27 @@ export default defineConfig({
     port: 4173,
   },
   environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              // Otherwise each page preloads around ten files under 1 KB, and
+              // the extra requests push back LCP. Kit locates its runtime by
+              // chunk, so its own modules have to stay out of these groups.
+              groups: [
+                { name: 'svelte', test: /node_modules[\\/](?:svelte|esm-env|clsx)[\\/]/ },
+                {
+                  name: 'shared',
+                  minShareCount: 3,
+                  test: (id) => !/@sveltejs[\\/]kit|\.svelte-kit/.test(id),
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
     ssr: {
       optimizeDeps: {
         // The Cloudflare adapter turns on SSR pre-bundling in dev. A second,
