@@ -18,12 +18,17 @@
   name="Default"
   play={async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('img', { name: 'Screenshot of the Silverlight EQATEC interface' })).toBeVisible();
+    await expect(
+      canvas.getByRole('img', { name: 'Screenshot of the Silverlight EQATEC interface' })
+    ).toBeVisible();
     await expect(canvas.queryByRole('button')).toBeNull();
   }}
 />
 
-<Story name="With a caption" args={{ caption: 'The original EQATEC dashboard, before the redesign.' }} />
+<Story
+  name="With a caption"
+  args={{ caption: 'The original EQATEC dashboard, before the redesign.' }}
+/>
 
 <Story
   name="Expandable"

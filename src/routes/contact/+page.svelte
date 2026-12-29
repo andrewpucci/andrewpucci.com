@@ -43,7 +43,9 @@
   <h1>Get in touch</h1>
 
   {#if form?.success}
-    <p class="success" role="status">Got it — thanks for reaching out. I'll get back to you soon.</p>
+    <p class="success" role="status">
+      Got it — thanks for reaching out. I'll get back to you soon.
+    </p>
   {:else}
     {#if formAvailable}
       <form
@@ -73,7 +75,7 @@
           required
           showRequiredPill={false}
           requiredMessage="Enter your name."
-          showValidation={showValidation}
+          {showValidation}
           value={form?.values?.name ?? ''}
           error={form?.errors?.name}
         />
@@ -87,7 +89,7 @@
           hint="Use a format like name@example.com."
           requiredMessage="Enter an email address."
           invalidMessage="Enter a valid email address."
-          showValidation={showValidation}
+          {showValidation}
           value={form?.values?.email ?? ''}
           error={form?.errors?.email}
         />
@@ -97,7 +99,7 @@
           required
           showRequiredPill={false}
           requiredMessage="Enter a message."
-          showValidation={showValidation}
+          {showValidation}
           value={form?.values?.message ?? ''}
           error={form?.errors?.message}
         />
@@ -109,11 +111,15 @@
           data-action="turnstile-spin-v2"
         ></div>
 
-        <Button type="submit" disabled={submitting}>{submitting ? 'Sending…' : 'Send message'}</Button>
+        <Button type="submit" disabled={submitting}>
+          {submitting ? 'Sending…' : 'Send message'}
+        </Button>
       </form>
     {:else}
       <div class="unavailable" role="alert">
-        <p>The contact form is temporarily unavailable. In the meantime, you can reach me directly:</p>
+        <p>
+          The contact form is temporarily unavailable. In the meantime, you can reach me directly:
+        </p>
         <ul class="unavailable-links">
           {#each author.social as link (link.url)}
             <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.name}</a></li>

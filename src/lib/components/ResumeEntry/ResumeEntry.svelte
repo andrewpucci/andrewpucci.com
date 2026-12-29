@@ -35,7 +35,9 @@
   {#if organization}
     <p class="org h-card">
       {#if organizationUrl}
-        <a href={organizationUrl} class="p-name u-url" target="_blank" rel="noopener noreferrer">{organization}</a>
+        <a href={organizationUrl} class="p-name u-url" target="_blank" rel="noopener noreferrer">
+          {organization}
+        </a>
       {:else}
         <span class="p-name">{organization}</span>
       {/if}

@@ -13,7 +13,8 @@
       location: 'Pittsburgh, PA',
       start: '2022-01-01',
       end: 'present',
-      contentHtml: '<p>Owns the Expel Design System end-to-end, from Figma tokens to TypeScript implementation.</p>',
+      contentHtml:
+        '<p>Owns the Expel Design System end-to-end, from Figma tokens to TypeScript implementation.</p>',
     },
   });
 </script>

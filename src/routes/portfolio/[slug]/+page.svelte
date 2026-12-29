@@ -12,7 +12,9 @@
 
   const entry = $derived(getCaseStudy(data.metadata.slug)!);
   const CaseStudyBody = $derived(entry.Component);
-  const otherCards = $derived(cards.filter((card) => !card.url.includes(`/${data.metadata.slug}/`)));
+  const otherCards = $derived(
+    cards.filter((card) => !card.url.includes(`/${data.metadata.slug}/`))
+  );
   const heroImage = $derived(portfolioImage(data.metadata.hero));
 
   // Matches the 1/2/3-column breakpoints used by portfolio/+page.svelte's .grid
@@ -28,7 +30,7 @@
 </svelte:head>
 
 <CaseStudyLayout
-  heroImage={heroImage}
+  {heroImage}
   heroTitle={data.metadata.heroTitle}
   team={data.metadata.team}
   responsibilities={data.metadata.responsibilities}

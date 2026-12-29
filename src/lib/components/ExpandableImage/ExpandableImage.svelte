@@ -17,7 +17,7 @@
   <Dialog.Trigger>
     {#snippet child({ props })}
       <button {...props} class="trigger">
-        <img src={src} {alt} />
+        <img {src} {alt} />
       </button>
     {/snippet}
   </Dialog.Trigger>
@@ -45,7 +45,7 @@
               {/snippet}
             </Dialog.Close>
           </div>
-          <img src={src} alt="" />
+          <img {src} alt="" />
         </div>
       {/snippet}
     </Dialog.Content>

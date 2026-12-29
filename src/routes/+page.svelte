@@ -45,8 +45,8 @@
     <IconUsers class="icon" aria-hidden="true" />
     <h2>People-focused</h2>
     <p>
-      Innately interested in how people interact both between themselves and with software, I've been involved in
-      the user experience design world for about 10 years.
+      Innately interested in how people interact both between themselves and with software, I've
+      been involved in the user experience design world for about 10 years.
     </p>
   </div>
 
@@ -54,8 +54,8 @@
     <IconCode class="icon" aria-hidden="true" />
     <h2>Technical background</h2>
     <p>
-      Coming from a software engineering background has given me the ability to empathize with the developers on my
-      team and informs my design decisions.
+      Coming from a software engineering background has given me the ability to empathize with the
+      developers on my team and informs my design decisions.
     </p>
   </div>
 
@@ -63,8 +63,8 @@
     <IconHeart class="icon" aria-hidden="true" />
     <h2>Engaged in the community</h2>
     <p>
-      Whether volunteering my time reviewing conference submissions or heading up local UX groups, community has
-      always been an important part of the work I do.
+      Whether volunteering my time reviewing conference submissions or heading up local UX groups,
+      community has always been an important part of the work I do.
     </p>
   </div>
 </section>
@@ -88,7 +88,12 @@
 
 <section class="portfolio" aria-labelledby="portfolio-heading">
   <h2 id="portfolio-heading">Portfolio</h2>
-  <Carousel items={cards} label="Portfolio projects" autoplay={true} itemsPerPage={desktopItemsPerPage}>
+  <Carousel
+    items={cards}
+    label="Portfolio projects"
+    autoplay={true}
+    itemsPerPage={desktopItemsPerPage}
+  >
     {#snippet item(card)}
       <PortfolioCard {...card} imageLoading="lazy" />
     {/snippet}
@@ -124,7 +129,11 @@
        DESIGN.md -- is composed here. */
     font-family: var(--font-family-sans);
     font-weight: var(--font-weight-bold);
-    font-size: clamp(var(--font-size-display-min), calc(1.475rem + 2.7vw), var(--font-size-display-max));
+    font-size: clamp(
+      var(--font-size-display-min),
+      calc(1.475rem + 2.7vw),
+      var(--font-size-display-max)
+    );
     line-height: var(--font-lineheight-tight);
     color: var(--color-surface-default);
     background: var(--color-gray-900);

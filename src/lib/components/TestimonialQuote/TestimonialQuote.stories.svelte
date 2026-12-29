@@ -8,7 +8,7 @@
     tags: ['autodocs'],
     args: {
       quote:
-        "Andrew has an innate talent for leadership and mentorship. As a manager, Andrew never acts like a superior, he acts like an advocate.",
+        'Andrew has an innate talent for leadership and mentorship. As a manager, Andrew never acts like a superior, he acts like an advocate.',
       authorName: 'Jax Heinzen',
       authorRole: 'Experience Research & Design, Binary Defense',
       authorUrl: 'https://www.linkedin.com/in/jacquelineheinzen/',

@@ -22,7 +22,7 @@ Build order: `update-batching` and `provenance-evidence` may proceed independent
   dependency type, and SemVer level, making `update-batching` a configuration
   concern rather than a custom grouping system. [Optimizing Dependabot version updates](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/optimizing-pr-creation-version-updates)
 - npm verifies registry signatures and provenance attestations with `npm audit
-signatures`; its result is integrity evidence, not an automatic merge
+  signatures`; its result is integrity evidence, not an automatic merge
   decision. [npm audit](https://docs.npmjs.com/cli/v11/commands/npm-audit/)
 
 ## Out of scope for this initiative

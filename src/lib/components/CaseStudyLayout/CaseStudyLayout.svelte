@@ -13,7 +13,7 @@
     tools,
     showIcons = true,
     bodyClass = '',
-    children
+    children,
   }: {
     heroImage: Picture;
     heroTitle: string;
@@ -40,7 +40,9 @@
       <h2>Project Team</h2>
       <ul>
         {#each team as person (person.name)}
-          <li>{#if person.link}<a href={person.link}>{person.name}</a>{:else}{person.name}{/if}</li>
+          <li>
+            {#if person.link}<a href={person.link}>{person.name}</a>{:else}{person.name}{/if}
+          </li>
         {/each}
       </ul>
     </div>
@@ -64,7 +66,9 @@
       <h2>Tools Used</h2>
       <ul>
         {#each tools as tool (tool.name)}
-          <li>{#if tool.link}<a href={tool.link}>{tool.name}</a>{:else}{tool.name}{/if}</li>
+          <li>
+            {#if tool.link}<a href={tool.link}>{tool.name}</a>{:else}{tool.name}{/if}
+          </li>
         {/each}
       </ul>
     </div>
@@ -102,7 +106,11 @@
        a clamp() from paired tokens instead of using --typography-headline. */
     font-family: var(--font-family-sans);
     font-weight: var(--font-weight-bold);
-    font-size: clamp(var(--font-size-headline-min), calc(1.175rem + 1.5vw), var(--font-size-headline-max));
+    font-size: clamp(
+      var(--font-size-headline-min),
+      calc(1.175rem + 1.5vw),
+      var(--font-size-headline-max)
+    );
     line-height: var(--font-lineheight-snug);
     color: var(--color-surface-default);
     background: var(--color-gray-900);
