@@ -1,5 +1,6 @@
 {
   "version": 1,
   "analysis": { "provider": "mistral", "model": "mistral-large-latest" },
-  "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false }
+  "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false },
+  "limits": { "coverage": { "packetChanges": 256 } }
 }

@@ -3,13 +3,14 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, it } from 'vite-plus/test';
 
-it('selects the approved model with source excerpts off and shared defaults for the rest', async () => {
+it('selects the approved model and change limit with source excerpts off and shared defaults for the rest', async () => {
   const text = await readFile(resolve(process.cwd(), '.github/dependabot-review.json'), 'utf8');
 
-  // An added `policy` or `limits` section would override the shared defaults, so compare it all.
+  // An added `policy` section or another limit would override the shared defaults, so compare it all.
   expect(JSON.parse(text)).toEqual({
     version: 1,
     analysis: { provider: 'mistral', model: 'mistral-large-latest' },
     context: { sourceRoots: ['src'], sendSourceExcerptsToModel: false },
+    limits: { coverage: { packetChanges: 256 } },
   });
 });
