@@ -1,6 +1,6 @@
 export interface AuditedRequest {
   url: string;
-  statusCode?: number;
+  statusCode: number;
 }
 
 /**
@@ -15,7 +15,7 @@ export function findThirdPartyRequests(
   const siteOrigin = new URL(baseUrl).origin;
 
   return requests
-    .filter(({ url, statusCode = -1 }) => {
+    .filter(({ url, statusCode }) => {
       const { protocol, origin } = new URL(url);
       if (protocol === 'data:' || origin === siteOrigin) return false;
 
