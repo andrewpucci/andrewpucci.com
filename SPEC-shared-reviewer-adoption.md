@@ -51,7 +51,13 @@ that approval of this spec would confirm.
    required status; this has not been tested.
 5. **Invalid-config trial: change the config and its test in one PR**, then
    revert both. Branch protection stays on and `main` stays green.
-6. **Policy and limits: shared defaults.** No `policy` or `limits` section.
+6. **Policy and limits: shared defaults, except the change limit.** No `policy`
+   section. `limits` sets only `coverage.packetChanges`, to 256. Amended by the
+   maintainer on 2026-12-29: the reviewer rejects a whole PR above this limit, and
+   a grouped update of 18 packages changed 170 packages in the lockfile, above the
+   shared default of 160. The default model-call limit covers 256 changes when each
+   call carries its full 8 decision units. Larger reviews take longer and make more
+   model calls.
 7. **Re-pins are manual.** The shared repository has no version tags, and
    [Dependabot's code][fetcher] proposes nothing for a SHA pin in that case. This
    is read from code, not documented, and it changes if the shared repository ever
@@ -187,7 +193,8 @@ The config is:
 {
   "version": 1,
   "analysis": { "provider": "mistral", "model": "mistral-large-latest" },
-  "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false }
+  "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false },
+  "limits": { "coverage": { "packetChanges": 256 } }
 }
 ```
 
@@ -319,7 +326,7 @@ Show each test failing on these mutations, one at a time, and passing without th
 | Test   | Mutations it must reject                                                                                                                                                  |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Caller | Branch or short-SHA ref; `secrets: inherit`; an extra secret; a write permission; an expression in `ci_workflow`; an added checkout, cache, or artifact job; `CI` renamed |
-| Config | Missing file; excerpts on; another model; an added `policy` or `limits` section; `version: 2`                                                                             |
+| Config | Missing file; excerpts on; another model; an added `policy` section; a missing, changed, or added limit; `version: 2`                                                     |
 
 Mocked tests cannot prove token scope, secret resolution, or publication. Only the
 rehearsal and live trials prove those. Because this is an L-sized change, a
