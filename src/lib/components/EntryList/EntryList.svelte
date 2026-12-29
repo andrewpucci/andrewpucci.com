@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ResumeEntry from '$lib/components/ResumeEntry/ResumeEntry.svelte';
-  import type { ResumeEntryData } from '$lib/types/resume';
+  import ResumeEntry from '#lib/components/ResumeEntry/ResumeEntry.svelte';
+  import type { ResumeEntryData } from '#lib/types/resume.ts';
 
   interface Props {
     /** Oldest-first, matching how the resume collections are sorted at load time. */

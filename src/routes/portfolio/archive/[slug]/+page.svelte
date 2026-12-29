@@ -1,7 +1,7 @@
 <script lang="ts">
-  import CaseStudyLayout from '$lib/components/CaseStudyLayout/CaseStudyLayout.svelte';
-  import { getArchiveCaseStudy } from '$lib/content/archive';
-  import { portfolioImage } from '$lib/utils/portfolio-images';
+  import CaseStudyLayout from '#lib/components/CaseStudyLayout/CaseStudyLayout.svelte';
+  import { getArchiveCaseStudy } from '#lib/content/archive.ts';
+  import { portfolioImage } from '#lib/utils/portfolio-images.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();

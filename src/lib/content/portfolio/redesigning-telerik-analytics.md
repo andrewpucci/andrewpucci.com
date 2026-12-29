@@ -24,9 +24,9 @@
 </script>
 
 <script>
-  import CaseStudyMedia from '$lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
-  import CaseStudyMediaBlock from '$lib/components/CaseStudyMedia/CaseStudyMediaBlock.svelte';
-  import CaseStudyMediaGallery from '$lib/components/CaseStudyMedia/CaseStudyMediaGallery.svelte';
+  import CaseStudyMedia from '#lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
+  import CaseStudyMediaBlock from '#lib/components/CaseStudyMedia/CaseStudyMediaBlock.svelte';
+  import CaseStudyMediaGallery from '#lib/components/CaseStudyMedia/CaseStudyMediaGallery.svelte';
 </script>
 
 <p class="lead">Telerik Analytics was a service that helped teams make data-driven decisions about their products. It collected usage trends on things like installations, versions, and session length.</p>

@@ -16,7 +16,6 @@ on:
       - 'tokens/**'
       - 'terrazzo.config.ts'
       - 'vite-plugin-terrazzo.ts'
-      - 'svelte.config.ts'
       - 'vite.config.ts'
       - '.storybook/**'
   pull_request:
@@ -34,7 +33,6 @@ on:
       - 'tokens/**'
       - 'terrazzo.config.ts'
       - 'vite-plugin-terrazzo.ts'
-      - 'svelte.config.ts'
       - 'vite.config.ts'
       - '.storybook/**'
   workflow_dispatch:

@@ -25,8 +25,8 @@
 </script>
 
 <script>
-  import CaseStudyMedia from '$lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
-  import CaseStudyMediaBlock from '$lib/components/CaseStudyMedia/CaseStudyMediaBlock.svelte';
+  import CaseStudyMedia from '#lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
+  import CaseStudyMediaBlock from '#lib/components/CaseStudyMedia/CaseStudyMediaBlock.svelte';
 </script>
 
 <p class="lead">Binary Defense MDR (née Vision) is an endpoint protection solution that provides detection of and defense against attacks on corporate networks.</p>

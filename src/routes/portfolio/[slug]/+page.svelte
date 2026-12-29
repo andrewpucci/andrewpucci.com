@@ -1,11 +1,11 @@
 <script lang="ts">
   import { MediaQuery } from 'svelte/reactivity';
-  import CaseStudyLayout from '$lib/components/CaseStudyLayout/CaseStudyLayout.svelte';
-  import Carousel from '$lib/components/Carousel/Carousel.svelte';
-  import PortfolioCard from '$lib/components/PortfolioCard/PortfolioCard.svelte';
-  import { cards } from '$lib/content/cards';
-  import { getCaseStudy } from '$lib/content/portfolio';
-  import { portfolioImage } from '$lib/utils/portfolio-images';
+  import CaseStudyLayout from '#lib/components/CaseStudyLayout/CaseStudyLayout.svelte';
+  import Carousel from '#lib/components/Carousel/Carousel.svelte';
+  import PortfolioCard from '#lib/components/PortfolioCard/PortfolioCard.svelte';
+  import { cards } from '#lib/content/cards.ts';
+  import { getCaseStudy } from '#lib/content/portfolio.ts';
+  import { portfolioImage } from '#lib/utils/portfolio-images.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();

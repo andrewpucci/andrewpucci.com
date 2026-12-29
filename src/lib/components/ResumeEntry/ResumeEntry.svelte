@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatMonthYear, toISODate } from '$lib/utils/date';
+  import { formatMonthYear, toISODate } from '#lib/utils/date.ts';
 
   interface Props {
     title: string;

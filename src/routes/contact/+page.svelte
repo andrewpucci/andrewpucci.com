@@ -1,9 +1,9 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import Button from '$lib/components/Button/Button.svelte';
-  import Input from '$lib/components/Input/Input.svelte';
-  import Textarea from '$lib/components/Textarea/Textarea.svelte';
-  import { author } from '$lib/content/author';
+  import Button from '#lib/components/Button/Button.svelte';
+  import Input from '#lib/components/Input/Input.svelte';
+  import Textarea from '#lib/components/Textarea/Textarea.svelte';
+  import { author } from '#lib/content/author.ts';
   import type { ActionData, PageData } from './$types';
 
   let { data, form }: { data: PageData; form: ActionData } = $props();

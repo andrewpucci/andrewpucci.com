@@ -19,8 +19,8 @@
 </script>
 
 <script>
-  import CaseStudyMedia from '$lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
-  import CaseStudyMediaGallery from '$lib/components/CaseStudyMedia/CaseStudyMediaGallery.svelte';
+  import CaseStudyMedia from '#lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
+  import CaseStudyMediaGallery from '#lib/components/CaseStudyMedia/CaseStudyMediaGallery.svelte';
 </script>
 
 <p class="lead">LunchBoat was a lightweight mobile app concept for coordinating office lunches without the usual hallway guesswork.</p>

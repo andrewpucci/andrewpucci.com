@@ -11,12 +11,12 @@
     "preview": "vp preview",
     "preview:pages": "wrangler pages dev .svelte-kit/cloudflare --port 4173 ${PUBLIC_TURNSTILE_SITE_KEY:+--binding PUBLIC_TURNSTILE_SITE_KEY=$PUBLIC_TURNSTILE_SITE_KEY}",
     "prepare": "svelte-kit sync || echo ''",
-    "postinstall": "wrangler types --env-file /dev/null && tz build && svelte-kit sync",
+    "postinstall": "wrangler types --env-file /dev/null && TERRAZZO_BUILD_ACTIVE=1 svelte-kit sync && npm run tokens:build",
     "check": "vp check",
     "check:svelte": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "gen": "wrangler types --env-file /dev/null",
-    "tokens:build": "tz build",
+    "tokens:build": "TERRAZZO_BUILD_ACTIVE=1 tz build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "dependabot:review:dry-run": "node .github/actions-scripts/dependabot-review/dry-run.mjs",
@@ -63,9 +63,9 @@
     "@storybook/addon-svelte-csf": "^5.1.2",
     "@storybook/addon-vitest": "^10.5.5",
     "@storybook/sveltekit": "^10.5.5",
-    "@sveltejs/adapter-cloudflare": "^7.2.8",
-    "@sveltejs/enhanced-img": "^0.11.0",
-    "@sveltejs/kit": "^2.63.0",
+    "@sveltejs/adapter-cloudflare": "^8.0.4",
+    "@sveltejs/enhanced-img": "^1.0.2",
+    "@sveltejs/kit": "^3.7.0",
     "@sveltejs/vite-plugin-svelte": "^7.1.2",
     "@terrazzo/cli": "^2.4.0",
     "@terrazzo/plugin-css": "^2.4.0",
@@ -85,13 +85,13 @@
     "postcss": "^8.5.25",
     "simple-git-hooks": "^2.13.1",
     "storybook": "^10.5.5",
-    "svelte": "^5.56.1",
-    "svelte-check": "^4.6.0",
+    "svelte": "^5.57.2",
+    "svelte-check": "^4.7.5",
     "typescript": "^6.0.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.8",
     "vite-plus": "0.2.9",
     "vitest": "4.1.10",
-    "wrangler": "4.113.0"
+    "wrangler": "4.177.0"
   },
   "simple-git-hooks": {
     "pre-commit": "npx lint-staged"
@@ -122,11 +122,11 @@
     "@parcel/watcher@2.5.1": true,
     "esbuild": true,
     "simple-git-hooks": true,
-    "workerd@1.20260721.1": true
+    "workerd@1.20261217.1": true
   },
   "overrides": {
-    "@sveltejs/kit": {
-      "cookie": "0.7.2"
+    "runed": {
+      "@sveltejs/kit": "$@sveltejs/kit"
     },
     "sharp": "0.35.4",
     "smol-toml": "1.7.1",
@@ -134,5 +134,8 @@
     "undici": "7.29.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.8",
     "vitest": "4.1.10"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
   }
 }

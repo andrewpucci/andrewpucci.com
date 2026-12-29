@@ -22,8 +22,8 @@
 </script>
 
 <script>
-  import CaseStudyMedia from '$lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
-  import CaseStudyMediaBlock from '$lib/components/CaseStudyMedia/CaseStudyMediaBlock.svelte';
+  import CaseStudyMedia from '#lib/components/CaseStudyMedia/CaseStudyMedia.svelte';
+  import CaseStudyMediaBlock from '#lib/components/CaseStudyMedia/CaseStudyMediaBlock.svelte';
 </script>
 
 <p class="lead">Society of Grownups was a MassMutual learning initiative founded to democratize financial literacy.</p>

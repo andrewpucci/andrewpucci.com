@@ -38,9 +38,9 @@
 </script>
 
 <script>
-  import pp_group7_1 from "$lib/assets/img/archive/pp_group7_1.jpg?enhanced";
-  import pp_group7_2 from "$lib/assets/img/archive/pp_group7_2.jpg?enhanced";
-  import pp_group7_3 from "$lib/assets/img/archive/pp_group7_3.jpg?enhanced";
+  import pp_group7_1 from "#lib/assets/img/archive/pp_group7_1.jpg?enhanced";
+  import pp_group7_2 from "#lib/assets/img/archive/pp_group7_2.jpg?enhanced";
+  import pp_group7_3 from "#lib/assets/img/archive/pp_group7_3.jpg?enhanced";
 </script>
 
 ## Challenge

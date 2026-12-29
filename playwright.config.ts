@@ -43,8 +43,8 @@ export default defineConfig({
     // Tests run against the actual Cloudflare Pages build output (adapter's
     // prerendering, _headers, _redirects, and the one live Worker route), not
     // the Vite dev or preview server, so what's tested is what ships.
-    // `vp preview` is a plain Node preview: it serves none of `_headers`,
-    // does not apply `_redirects`, and leaves `platform` undefined.
+    // `vp preview` is a plain Node preview: it applies neither
+    // `_headers` nor `_redirects`.
     // Routed through `npm run` rather than bare `vp ...`: Playwright spawns
     // webServer via /bin/sh without node_modules/.bin on PATH, so a bare `vp`
     // exits 127 for anyone without the CLI installed globally. The scripts

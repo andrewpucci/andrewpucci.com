@@ -1,5 +1,6 @@
+import { env } from 'cloudflare:workers';
 import { fail } from '@sveltejs/kit';
-import { checkRateLimit } from '$lib/server/rate-limiter';
+import { checkRateLimit } from '#lib/server/rate-limiter.ts';
 import type { PageServerLoad } from './$types';
 import type { Actions } from './$types';
 
@@ -71,11 +72,9 @@ async function readResendError(response: Response): Promise<ResendErrorResponse 
   return null;
 }
 
-export const load: PageServerLoad = ({ platform }) => ({
+export const load: PageServerLoad = () => ({
   turnstileSiteKey:
-    platform?.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ??
-    process.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ??
-    '',
+    env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? process.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '',
 });
 
 async function verifyTurnstile(
@@ -94,7 +93,7 @@ async function verifyTurnstile(
 }
 
 export const actions: Actions = {
-  default: async ({ request, platform, getClientAddress }) => {
+  default: async ({ request, getClientAddress }) => {
     const formData = await request.formData();
     const name = (formData.get('name') ?? '').toString().trim();
     const email = (formData.get('email') ?? '').toString().trim();
@@ -111,14 +110,6 @@ export const actions: Actions = {
 
     if (Object.keys(errors).length > 0) {
       return fail(400, { errors, values });
-    }
-
-    const env = platform?.env;
-    if (!env) {
-      return fail(500, {
-        errors: formError('Server misconfiguration.'),
-        values,
-      });
     }
 
     const turnstileSecret = trimEnvValue(env.TURNSTILE_SECRET);
