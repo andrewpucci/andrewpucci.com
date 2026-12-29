@@ -1,7 +1,12 @@
 <script lang="ts">
   import EntryList from '#lib/components/EntryList/EntryList.svelte';
   import { author } from '#lib/content/author.ts';
-  import { educationEntries, speakingEntries, volunteeringEntries, workEntries } from '#lib/content/resume.ts';
+  import {
+    educationEntries,
+    speakingEntries,
+    volunteeringEntries,
+    workEntries,
+  } from '#lib/content/resume.ts';
 </script>
 
 <svelte:head>

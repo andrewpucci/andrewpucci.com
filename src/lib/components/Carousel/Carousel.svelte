@@ -1,7 +1,12 @@
 <script lang="ts" generics="T">
   import type { Snippet } from 'svelte';
   import { MediaQuery } from 'svelte/reactivity';
-  import { IconChevronLeft, IconChevronRight, IconPlayerPause, IconPlayerPlay } from '@tabler/icons-svelte-runes';
+  import {
+    IconChevronLeft,
+    IconChevronRight,
+    IconPlayerPause,
+    IconPlayerPlay,
+  } from '@tabler/icons-svelte-runes';
   import { chunkItems } from './chunk-items';
 
   interface Props {

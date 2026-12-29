@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { within } from 'storybook/test';
   import EntryList from './EntryList.svelte';
   import type { ResumeEntryData } from '#lib/types/resume.ts';

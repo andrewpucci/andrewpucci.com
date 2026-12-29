@@ -47,7 +47,8 @@
   });
 
   function getClientError(): string | undefined {
-    if (!inputElement || (!touched && !showValidation) || inputElement.validity.valid) return undefined;
+    if (!inputElement || (!touched && !showValidation) || inputElement.validity.valid)
+      return undefined;
 
     if (inputElement.validity.valueMissing) {
       return requiredMessage ?? inputElement.validationMessage;
@@ -71,7 +72,8 @@
 
   function getState(): 'default' | 'error' | 'valid' {
     if (getActiveError()) return 'error';
-    if ((touched || showValidation) && inputElement?.validity.valid && currentValue.trim()) return 'valid';
+    if ((touched || showValidation) && inputElement?.validity.valid && currentValue.trim())
+      return 'valid';
     return 'default';
   }
 

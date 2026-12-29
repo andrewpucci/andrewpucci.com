@@ -18,7 +18,10 @@
   const isPortfolioRoute = $derived(page.url.pathname.startsWith('/portfolio'));
   const downloadFile = $derived((page.data as { downloadFile?: string }).downloadFile);
   const overviewLink: PortfolioLink = { href: '/portfolio/', label: 'Overview' };
-  const caseStudyLinks: PortfolioLink[] = cards.map((card) => ({ href: card.url, label: card.title }));
+  const caseStudyLinks: PortfolioLink[] = cards.map((card) => ({
+    href: card.url,
+    label: card.title,
+  }));
 
   function handleMobileNavChange(open: boolean) {
     mobileNavOpen = open;
@@ -60,7 +63,11 @@
           <Collapsible.Content id="nav-links">
             {#snippet child({ props: mobileLinksProps })}
               <div {...mobileLinksProps} class="mobile-links">
-                <a href="/" class="link" aria-current={page.url.pathname === '/' ? 'page' : undefined}>
+                <a
+                  href="/"
+                  class="link"
+                  aria-current={page.url.pathname === '/' ? 'page' : undefined}
+                >
                   About
                 </a>
                 <a
@@ -95,7 +102,9 @@
                       <Collapsible.Content>
                         {#snippet child({ props: submenuContentProps })}
                           <div {...submenuContentProps} class="mobile-submenu-content">
-                            <a href={overviewLink.href} class="submenu-link">{overviewLink.label}</a>
+                            <a href={overviewLink.href} class="submenu-link">
+                              {overviewLink.label}
+                            </a>
                             <hr class="submenu-divider" />
                             {#each caseStudyLinks as link (link.href)}
                               <a href={link.href} class="submenu-link">{link.label}</a>
@@ -123,7 +132,9 @@
     </Collapsible.Root>
 
     <div class="desktop-links">
-      <a href="/" class="link" aria-current={page.url.pathname === '/' ? 'page' : undefined}>About</a>
+      <a href="/" class="link" aria-current={page.url.pathname === '/' ? 'page' : undefined}>
+        About
+      </a>
       <a
         href="/resume/"
         class="link"
@@ -152,8 +163,9 @@
               <div {...dropdownContentProps} class="dropdown-menu">
                 <DropdownMenu.Item textValue={overviewLink.label}>
                   {#snippet child({ props: dropdownLinkProps })}
-                    <a {...dropdownLinkProps} href={overviewLink.href} class="dropdown-link">{overviewLink.label}</a
-                    >
+                    <a {...dropdownLinkProps} href={overviewLink.href} class="dropdown-link">
+                      {overviewLink.label}
+                    </a>
                   {/snippet}
                 </DropdownMenu.Item>
                 <DropdownMenu.Separator>
@@ -164,7 +176,9 @@
                 {#each caseStudyLinks as link (link.href)}
                   <DropdownMenu.Item textValue={link.label}>
                     {#snippet child({ props: dropdownLinkProps })}
-                      <a {...dropdownLinkProps} href={link.href} class="dropdown-link">{link.label}</a>
+                      <a {...dropdownLinkProps} href={link.href} class="dropdown-link">
+                        {link.label}
+                      </a>
                     {/snippet}
                   </DropdownMenu.Item>
                 {/each}

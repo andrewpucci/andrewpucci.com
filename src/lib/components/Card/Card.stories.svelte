@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { expect, within } from 'storybook/test';
   import Card from './Card.svelte';
 
@@ -14,7 +14,10 @@
   {#snippet template()}
     <Card>
       <h3>Evolving Binary Defense MDR</h3>
-      <p>Researching user workflows to design improvements to the UI of an information security SaaS application.</p>
+      <p>
+        Researching user workflows to design improvements to the UI of an information security SaaS
+        application.
+      </p>
     </Card>
   {/snippet}
 </Story>
@@ -30,7 +33,10 @@
   {#snippet template()}
     <Card href="/portfolio/evolving-binary-defense-mdr">
       <h3>Evolving Binary Defense MDR</h3>
-      <p>Researching user workflows to design improvements to the UI of an information security SaaS application.</p>
+      <p>
+        Researching user workflows to design improvements to the UI of an information security SaaS
+        application.
+      </p>
     </Card>
   {/snippet}
 </Story>

@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { expect, within } from 'storybook/test';
   import CaseStudyMedia from './CaseStudyMedia.svelte';
   import CaseStudyMediaBlock from './CaseStudyMediaBlock.svelte';
@@ -35,7 +35,9 @@
     });
     // ADR-0002: focus order follows the visual reading order. A reversed block
     // puts the copy on the left, so the copy must also come first in the DOM.
-    await expect(body.compareDocumentPosition(image) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    await expect(
+      body.compareDocumentPosition(image) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
   }}
 >
   {#snippet template()}

@@ -1,5 +1,5 @@
 <script module>
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import ResumeEntry from './ResumeEntry.svelte';
 
   const { Story } = defineMeta({
@@ -13,7 +13,8 @@
       location: 'Pittsburgh, PA',
       start: '2022-01-01',
       end: 'present',
-      contentHtml: '<p>Owns the Expel Design System end-to-end, from Figma tokens to TypeScript implementation.</p>',
+      contentHtml:
+        '<p>Owns the Expel Design System end-to-end, from Figma tokens to TypeScript implementation.</p>',
     },
   });
 </script>

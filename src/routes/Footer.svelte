@@ -15,10 +15,11 @@
     <div class="about">
       <h2>About Me</h2>
       <p>
-        I am a user experience designer who has built a career around the intersection of design and development. I
-        am eager to grow teams who build engaging, usable, and accessible products and lead cross-functional
-        projects from inception through post-release iteration. I have experience working across multiple industries
-        and in companies ranging in maturity from early-stage startups to Fortune 500 enterprises. Want to chat?
+        I am a user experience designer who has built a career around the intersection of design and
+        development. I am eager to grow teams who build engaging, usable, and accessible products
+        and lead cross-functional projects from inception through post-release iteration. I have
+        experience working across multiple industries and in companies ranging in maturity from
+        early-stage startups to Fortune 500 enterprises. Want to chat?
         <a href="/contact/">Get in touch!</a>
       </p>
     </div>
@@ -42,8 +43,7 @@
   </div>
 
   <p class="colophon">
-    &copy; {year} Andrew Pucci. Made with
-    <a href="https://svelte.dev/">SvelteKit</a>, hosted on
+    &copy; {year} Andrew Pucci. Made with <a href="https://svelte.dev/">SvelteKit</a>, hosted on
     <a href="https://www.cloudflare.com/">Cloudflare</a>, source on
     <a href="https://github.com/andrewpucci/andrewpucci.com">GitHub</a>.
   </p>

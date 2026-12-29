@@ -18,7 +18,12 @@
 </script>
 
 {#if href}
-  <a class="button button--{variant}" {href} {onclick} {...rest as Omit<HTMLAnchorAttributes, 'href'>}>
+  <a
+    class="button button--{variant}"
+    {href}
+    {onclick}
+    {...rest as Omit<HTMLAnchorAttributes, 'href'>}
+  >
     {@render children()}
   </a>
 {:else}

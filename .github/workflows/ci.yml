@@ -45,7 +45,7 @@ jobs:
         # locally-installed optional coverage provider.
         run: npm run test:coverage -- --project=server
 
-      # ADR-0003: gate the deployable dependency tree; the Storybook/Vite+
-      # compatibility exception documents the separately reviewed dev tooling.
+      # ADR-0003: gate the deployable dependency tree. Development tooling is
+      # reviewed separately.
       - name: npm audit
         run: npm audit --omit=dev --audit-level=high

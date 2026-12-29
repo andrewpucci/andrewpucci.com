@@ -1,9 +1,13 @@
 <script module>
-  import { defineMeta } from '@storybook/addon-svelte-csf';
+  import { defineMeta } from '@storybook/sveltekit';
   import { expect, userEvent, within } from 'storybook/test';
   import Carousel from './Carousel.svelte';
 
-  const slides = ['Evolving Binary Defense MDR', 'Redesigning Telerik Analytics', 'Lunchboat Mobile App'];
+  const slides = [
+    'Evolving Binary Defense MDR',
+    'Redesigning Telerik Analytics',
+    'Lunchboat Mobile App',
+  ];
   const pagedSlides = [
     'Evolving Binary Defense MDR',
     'Redesigning Telerik Analytics',
@@ -57,10 +61,9 @@
     const pause = canvas.getByRole('button', { name: 'Pause automatic slide rotation' });
     await expect(pause).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(pause);
-    await expect(canvas.getByRole('button', { name: 'Play automatic slide rotation' })).toHaveAttribute(
-      'aria-pressed',
-      'false'
-    );
+    await expect(
+      canvas.getByRole('button', { name: 'Play automatic slide rotation' })
+    ).toHaveAttribute('aria-pressed', 'false');
   }}
 >
   {#snippet template()}
