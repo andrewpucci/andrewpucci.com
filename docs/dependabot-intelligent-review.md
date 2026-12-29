@@ -4,6 +4,30 @@ This guide explains how to use and operate the Dependabot intelligent-review
 workflow. Its comment is decision support, not a merge control: it does not
 replace GitHub CI, change branch protection, or approve a pull request for you.
 
+## Why a pull request can have two reviews
+
+This repository is trying out a shared reviewer beside the one this guide
+describes. Until the older one is retired, a Dependabot pull request can have a
+review comment from each. Neither edits the other's comment.
+
+|                | Existing reviewer                   | Shared reviewer                                                                           |
+| -------------- | ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| Posts as       | `dependabot-review-commenter`       | `dependency-update-advisor`                                                               |
+| Workflow       | `dependabot-intelligent-review.yml` | `dependabot-review-caller.yml`                                                            |
+| Commit status  | None                                | `dependabot-review`                                                                       |
+| When CI fails  | Withholds its review                | Reviews the update anyway                                                                 |
+| License change | No rule flags it                    | For npm, flagged for follow-up when both versions declare a known license and they differ |
+
+Both are advice. The `dependabot-review` status says whether the shared review
+finished, not whether to merge: a finished review that advises against merging
+still shows success. It isn't a required check. Because the shared reviewer also
+runs when CI fails, check CI yourself before you merge.
+
+If the two disagree, read the reasons in both comments and make the normal
+maintainer decision. The rest of this guide covers the existing reviewer only. For
+the shared one, see its [policy guide](https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/policy-guide.md)
+and [this repository's adoption spec](../SPEC-shared-reviewer-adoption.md).
+
 ## Start here: make the next action explicit
 
 When a Dependabot pull request has an intelligent-review comment, read its
