@@ -9,6 +9,10 @@ import { computeMedianRun } from 'lighthouse/core/lib/median-run.js';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import type { RouteLcpSummary } from '../src/lib/utils/lighthouse-regression.ts';
+import {
+  type AuditedRequest,
+  findThirdPartyRequests,
+} from '../src/lib/utils/lighthouse-third-party.ts';
 
 const BASE_URL = process.env.TEST_BASE_URL || 'http://localhost:4173';
 const DEFAULT_ROUTES = [
@@ -29,6 +33,11 @@ const MAX_ATTEMPTS_PER_ROUTE = Number.parseInt(
 const REPORT_DIR = process.env.LIGHTHOUSE_REPORT_DIR ?? 'lighthouse-reports';
 const LCP_MODE = process.env.LIGHTHOUSE_LCP_MODE ?? 'error';
 const THRESHOLD_MODE = process.env.LIGHTHOUSE_THRESHOLD_MODE ?? 'error';
+
+// Lighthouse's simulated throttling can charge Turnstile's ~310 KB iframe to
+// first paint, depending on when it happens to load. ADR-0012 limits these
+// gates to first-party work, so the widget is blocked during audits.
+const BLOCKED_HOSTS = ['challenges.cloudflare.com'];
 
 const CATEGORY_THRESHOLDS = {
   performance: 0.9,
@@ -61,6 +70,18 @@ function categoryThresholdsForRoute(route: string) {
     : Object.entries(CATEGORY_THRESHOLDS);
 }
 
+function thirdPartyRequests(lhr: LighthouseResult): string[] {
+  const details = lhr.audits['network-requests']?.details;
+  if (details?.type !== 'table') {
+    throw new Error(`Lighthouse reported no network requests for ${lhr.requestedUrl}.`);
+  }
+  return findThirdPartyRequests(
+    details.items as unknown as AuditedRequest[],
+    BASE_URL,
+    BLOCKED_HOSTS
+  );
+}
+
 function hasMedianRunInputs(lhr: LighthouseResult): boolean {
   const firstContentfulPaint = lhr.audits['first-contentful-paint']?.numericValue;
   return typeof firstContentfulPaint === 'number' && Number.isFinite(firstContentfulPaint);
@@ -72,6 +93,7 @@ async function auditRoute(
 ): Promise<{ ok: boolean; summary: RouteLcpSummary }> {
   const url = `${BASE_URL}${route}`;
   const validRuns: LighthouseResult[] = [];
+  const thirdPartyUrls = new Set<string>();
   let attempts = 0;
 
   while (validRuns.length < RUNS_PER_ROUTE && attempts < MAX_ATTEMPTS_PER_ROUTE) {
@@ -81,6 +103,7 @@ async function auditRoute(
       output: 'json',
       onlyCategories: ['performance', 'best-practices', 'seo'],
       logLevel: 'error',
+      blockedUrlPatterns: BLOCKED_HOSTS.map((host) => `*${host}*`),
     });
     if (!result) {
       throw new Error(`Lighthouse returned no result for ${route}.`);
@@ -97,6 +120,7 @@ async function auditRoute(
       continue;
     }
 
+    for (const requestUrl of thirdPartyRequests(report)) thirdPartyUrls.add(requestUrl);
     validRuns.push(report);
   }
 
@@ -113,6 +137,13 @@ async function auditRoute(
   const auditsById = new Map(Object.entries(audits));
   let ok = true;
   console.log(`\n${route} (median of ${RUNS_PER_ROUTE} valid runs from ${attempts} attempts)`);
+
+  if (thirdPartyUrls.size > 0) {
+    const advisory = THRESHOLD_MODE === 'warn';
+    if (!advisory) ok = false;
+    console.log(`  ${advisory ? '⚠' : '✗'} third-party requests reached the audit (ADR-0012):`);
+    for (const requestUrl of thirdPartyUrls) console.log(`      ${requestUrl}`);
+  }
 
   for (const [key, threshold] of categoryThresholdsForRoute(route)) {
     const score = categoriesById.get(key)?.score ?? 0;
