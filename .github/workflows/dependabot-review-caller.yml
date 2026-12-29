@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   review:
-    uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@83a977a3526a894a362e67ed7d09425713b9bff3
+    uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@df21cffed207340764b0ecead6f2359d37e31c58
     with:
       ci_workflow: .github/workflows/ci.yml
     secrets:
