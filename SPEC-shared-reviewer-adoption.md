@@ -70,8 +70,15 @@ that approval of this spec would confirm.
    | `evidence.deadlineMs`                 | 300000 | Without a practical cap, research took 219 of the default 240 seconds.                                                  |
    | `analysis.maxConcurrentCalls`         | 4      | Two model calls ran out of time at the default of 2. Lower it if Mistral's rate limits refuse calls.                    |
 
-   The measurement makes no model calls, so the last row is unproven until a live
-   review runs.
+   The measurement makes no model calls. A live review of the same PR then made 22
+   calls at this concurrency. Twenty of its 21 batches were accepted, and no reply
+   suggested a rate limit. The other reply cited evidence wrongly, and its retry was
+   cut off after 17 seconds when the analysis time ran out, so the review ended
+   incomplete.
+
+   The caller therefore sets `job_timeout_minutes` to 30 instead of the default 21,
+   approved by the maintainer on 2026-12-29. The extra time all goes to analysis. A
+   retry repeats the same request, so it can still fail.
 
 7. **Re-pins are manual.** The shared repository has no version tags, and
    [Dependabot's code][fetcher] proposes nothing for a SHA pin in that case. This
@@ -176,7 +183,8 @@ retiring the existing reviewer does not delete them.
 
 ## Code Style
 
-Keep the caller declarative and identical in shape to the first adopter's:
+Keep the caller declarative and in the first adopter's shape, plus the job timeout
+from [decision 6](#decisions):
 
 ```yaml
 name: Dependabot review caller
@@ -196,6 +204,7 @@ jobs:
     uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@<full-sha>
     with:
       ci_workflow: .github/workflows/ci.yml
+      job_timeout_minutes: 30
     secrets:
       llm_api_key: ${{ secrets.llm_api_key }}
       review_app_client_id: ${{ secrets.review_app_client_id }}
@@ -343,10 +352,10 @@ Two Vitest tests in `.github/actions-scripts/shared-dependabot-review/`:
 
 Show each test failing on these mutations, one at a time, and passing without them:
 
-| Test   | Mutations it must reject                                                                                                                                                  |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Caller | Branch or short-SHA ref; `secrets: inherit`; an extra secret; a write permission; an expression in `ci_workflow`; an added checkout, cache, or artifact job; `CI` renamed |
-| Config | Missing file; excerpts on; another model; an added `policy` section; a missing, changed, or added limit; `version: 2`                                                     |
+| Test   | Mutations it must reject                                                                                                                                                                                    |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Caller | Branch or short-SHA ref; `secrets: inherit`; an extra secret; a write permission; an expression in `ci_workflow`; a missing or changed job timeout; an added checkout, cache, or artifact job; `CI` renamed |
+| Config | Missing file; excerpts on; another model; an added `policy` section; a missing, changed, or added limit; `version: 2`                                                                                       |
 
 Mocked tests cannot prove token scope, secret resolution, or publication. Only the
 rehearsal and live trials prove those. Because this is an L-sized change, a

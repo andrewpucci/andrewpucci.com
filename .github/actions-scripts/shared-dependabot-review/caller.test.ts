@@ -23,6 +23,7 @@ jobs:
     uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@<full-sha>
     with:
       ci_workflow: .github/workflows/ci.yml
+      job_timeout_minutes: 30
     secrets:
       llm_api_key: \${{ secrets.llm_api_key }}
       review_app_client_id: \${{ secrets.review_app_client_id }}
