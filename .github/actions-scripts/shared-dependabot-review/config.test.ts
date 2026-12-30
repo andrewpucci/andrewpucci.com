@@ -8,7 +8,7 @@ it('selects the approved model and limits with source excerpts off and shared de
 
   // An added `policy` section or another limit would override the shared defaults, so compare it all.
   expect(JSON.parse(text)).toEqual({
-    version: 2,
+    version: 1,
     analysis: { provider: 'mistral', model: 'mistral-large-latest' },
     context: { sourceRoots: ['src'], sendSourceExcerptsToModel: false },
     limits: {
