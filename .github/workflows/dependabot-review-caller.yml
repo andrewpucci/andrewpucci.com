@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   review:
-    uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@ceec33c75ce3151595f44dfe3297c9c679ba028a
+    uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@a6c085d3d852425f8614907eba2f75359716558c
     with:
       ci_workflow: .github/workflows/ci.yml
       job_timeout_minutes: 30
