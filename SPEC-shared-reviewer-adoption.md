@@ -51,13 +51,28 @@ that approval of this spec would confirm.
    required status; this has not been tested.
 5. **Invalid-config trial: change the config and its test in one PR**, then
    revert both. Branch protection stays on and `main` stays green.
-6. **Policy and limits: shared defaults, except the change limit.** No `policy`
-   section. `limits` sets only `coverage.packetChanges`, to 256. Amended by the
+6. **Policy and limits: shared defaults, except the limits below.** No `policy`
+   section. `limits` sets `coverage.packetChanges` to 256. Amended by the
    maintainer on 2026-12-29: the reviewer rejects a whole PR above this limit, and
    a grouped update of 18 packages changed 170 packages in the lockfile, above the
    shared default of 160. The default model-call limit covers 256 changes when each
    call carries its full 8 decision units. Larger reviews take longer and make more
    model calls.
+
+   Amended again the same day, after measuring [PR #340][pr340], which changes 164
+   packages, at reviewer revision `67819285c3351bb10e95c88af6f29b0b2411b2f2`:
+
+   | Setting                               | Value  | Reason                                                                                                                  |
+   | ------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
+   | `githubRequests.upstream`             | 768    | The review used 588 requests with a cap of 640. The default of 240 stops it early.                                      |
+   | `githubRequests.snapshot`, `.session` | 60     | All three share one maximum. The review used 27 of these two together.                                                  |
+   | `coverage.workflows`                  | 8      | The lower session share needs fewer workflow files per PR. This repository has 8; adding one means revisiting this row. |
+   | `evidence.deadlineMs`                 | 300000 | Without a practical cap, research took 219 of the default 240 seconds.                                                  |
+   | `analysis.maxConcurrentCalls`         | 4      | Two model calls ran out of time at the default of 2. Lower it if Mistral's rate limits refuse calls.                    |
+
+   The measurement makes no model calls, so the last row is unproven until a live
+   review runs.
+
 7. **Re-pins are manual.** The shared repository has no version tags, and
    [Dependabot's code][fetcher] proposes nothing for a SHA pin in that case. This
    is read from code, not documented, and it changes if the shared repository ever
@@ -194,7 +209,12 @@ The config is:
   "version": 1,
   "analysis": { "provider": "mistral", "model": "mistral-large-latest" },
   "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false },
-  "limits": { "coverage": { "packetChanges": 256 } }
+  "limits": {
+    "coverage": { "packetChanges": 256, "workflows": 8 },
+    "githubRequests": { "upstream": 768, "snapshot": 60, "session": 60 },
+    "evidence": { "deadlineMs": 300000 },
+    "analysis": { "maxConcurrentCalls": 4 }
+  }
 }
 ```
 
@@ -401,6 +421,7 @@ Mistral account without hitting its rate limits.
 [issue]: https://github.com/andrewpucci/andrewpucci.com/issues/316
 [parity]: https://github.com/andrewpucci/dependency-update-advisor/issues/28
 [pr326]: https://github.com/andrewpucci/andrewpucci.com/pull/326
+[pr340]: https://github.com/andrewpucci/andrewpucci.com/pull/340
 [r1]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/specs/SPEC-adoption-self.md
 [retire]: https://github.com/andrewpucci/andrewpucci.com/issues/317
 [setup]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/adoption-setup.md
