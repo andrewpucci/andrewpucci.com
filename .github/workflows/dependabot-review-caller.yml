@@ -12,9 +12,10 @@ permissions:
 
 jobs:
   review:
-    uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@df21cffed207340764b0ecead6f2359d37e31c58
+    uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@c689e5e3f4addff20f225162bd701c3c4fd843b2
     with:
       ci_workflow: .github/workflows/ci.yml
+      job_timeout_minutes: 30
     secrets:
       llm_api_key: ${{ secrets.llm_api_key }}
       review_app_client_id: ${{ secrets.review_app_client_id }}

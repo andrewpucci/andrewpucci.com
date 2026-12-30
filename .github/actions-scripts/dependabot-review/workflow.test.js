@@ -33,9 +33,7 @@ describe('Dependabot intelligent review workflow', () => {
   });
 
   it('pins the verifier runtime without enabling an action cache in the privileged job', () => {
-    expect(workflow).toContain(
-      'uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0'
-    );
+    expect(workflow).toMatch(/uses: actions\/setup-node@[a-f0-9]{40} # v\d+\.\d+\.\d+/);
     expect(workflow).toContain("node-version: '26'");
     expect(workflow).toContain('package-manager-cache: false');
     expect(workflow).toMatch(

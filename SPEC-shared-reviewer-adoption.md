@@ -1,6 +1,7 @@
 # Spec: Adopt the Shared Dependabot Reviewer (R2) — V1
 
-**Status:** Approved for implementation — 2026-12-28.
+**Status:** Implemented — 2026-12-30. See the
+[adoption record][record].
 
 Implements [issue #316][issue]. It applies the shared [adoption contract][adoption]
 to this repository and adds only what is specific to it. Where the two overlap,
@@ -51,7 +52,35 @@ that approval of this spec would confirm.
    required status; this has not been tested.
 5. **Invalid-config trial: change the config and its test in one PR**, then
    revert both. Branch protection stays on and `main` stays green.
-6. **Policy and limits: shared defaults.** No `policy` or `limits` section.
+6. **Policy and limits: shared defaults, except the limits below.** No `policy`
+   section. `limits` sets `coverage.packetChanges` to 256. Amended by the
+   maintainer on 2026-12-29: the reviewer rejects a whole PR above this limit, and
+   a grouped update of 18 packages changed 170 packages in the lockfile, above the
+   shared default of 160. The default model-call limit covers 256 changes when each
+   call carries its full 8 decision units. Larger reviews take longer and make more
+   model calls.
+
+   Amended again the same day, after measuring [PR #340][pr340], which changes 164
+   packages, at reviewer revision `67819285c3351bb10e95c88af6f29b0b2411b2f2`:
+
+   | Setting                               | Value  | Reason                                                                                                                  |
+   | ------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------- |
+   | `githubRequests.upstream`             | 768    | The review used 588 requests with a cap of 640. The default of 240 stops it early.                                      |
+   | `githubRequests.snapshot`, `.session` | 60     | All three share one maximum. The review used 27 of these two together.                                                  |
+   | `coverage.workflows`                  | 8      | The lower session share needs fewer workflow files per PR. This repository has 8; adding one means revisiting this row. |
+   | `evidence.deadlineMs`                 | 300000 | Without a practical cap, research took 219 of the default 240 seconds.                                                  |
+   | `analysis.maxConcurrentCalls`         | 4      | Two model calls ran out of time at the default of 2. Lower it if Mistral's rate limits refuse calls.                    |
+
+   The measurement makes no model calls. A live review of the same PR then made 22
+   calls at this concurrency. Twenty of its 21 batches were accepted, and no reply
+   suggested a rate limit. The other reply cited evidence wrongly, and its retry was
+   cut off after 17 seconds when the analysis time ran out, so the review ended
+   incomplete.
+
+   The caller therefore sets `job_timeout_minutes` to 30 instead of the default 21,
+   approved by the maintainer on 2026-12-29. The extra time all goes to analysis. A
+   retry repeats the same request, so it can still fail.
+
 7. **Re-pins are manual.** The shared repository has no version tags, and
    [Dependabot's code][fetcher] proposes nothing for a SHA pin in that case. This
    is read from code, not documented, and it changes if the shared repository ever
@@ -155,7 +184,8 @@ retiring the existing reviewer does not delete them.
 
 ## Code Style
 
-Keep the caller declarative and identical in shape to the first adopter's:
+Keep the caller declarative and in the first adopter's shape, plus the job timeout
+from [decision 6](#decisions):
 
 ```yaml
 name: Dependabot review caller
@@ -175,6 +205,7 @@ jobs:
     uses: andrewpucci/dependency-update-advisor/.github/workflows/dependabot-review.yml@<full-sha>
     with:
       ci_workflow: .github/workflows/ci.yml
+      job_timeout_minutes: 30
     secrets:
       llm_api_key: ${{ secrets.llm_api_key }}
       review_app_client_id: ${{ secrets.review_app_client_id }}
@@ -187,7 +218,13 @@ The config is:
 {
   "version": 1,
   "analysis": { "provider": "mistral", "model": "mistral-large-latest" },
-  "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false }
+  "context": { "sourceRoots": ["src"], "sendSourceExcerptsToModel": false },
+  "limits": {
+    "coverage": { "packetChanges": 256, "workflows": 8 },
+    "githubRequests": { "upstream": 768, "snapshot": 60, "session": 60 },
+    "evidence": { "deadlineMs": 300000 },
+    "analysis": { "maxConcurrentCalls": 4 }
+  }
 }
 ```
 
@@ -201,7 +238,9 @@ The config is:
      revision the first adopter ran. Its job always fails, by design.
    - Live: `dc0a4683a06508e287bdbd0fe61200d925729032`, the first adopter's pin on
      2026-12-28. If the first adopter has moved to a newer pin by then, that one
-     may be used instead; record which and why.
+     may be used instead; record which and why. Later pins fixed defects that the
+     trials found. The caller shows the live one, and the adoption record lists them
+     all with reasons.
 4. **Existing reviewer.** Do not change its workflow, scripts, App, or secrets.
 5. **License record.** Amend `SPEC-review-policy.md` to say that a changed license
    identifier produces `merge_with_followups` in the shared reviewer, and that the
@@ -280,6 +319,8 @@ CI run was `49597128891`, which can be rerun until 2027-01-14. If the PR has clo
 or the run has expired, use another open Dependabot PR, and record the choice. Keep
 the trial PR open until step 8.
 
+The trials used [#330][pr330] instead, the open production group when they ran.
+
 Dependabot sometimes closes a PR and opens a replacement instead of rebasing it. If
 that happens during a live trial, restart at step 5 on the replacement once it
 meets step 2's `Run Tests` condition, because it has no reviewed older head.
@@ -316,10 +357,10 @@ Two Vitest tests in `.github/actions-scripts/shared-dependabot-review/`:
 
 Show each test failing on these mutations, one at a time, and passing without them:
 
-| Test   | Mutations it must reject                                                                                                                                                  |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Caller | Branch or short-SHA ref; `secrets: inherit`; an extra secret; a write permission; an expression in `ci_workflow`; an added checkout, cache, or artifact job; `CI` renamed |
-| Config | Missing file; excerpts on; another model; an added `policy` or `limits` section; `version: 2`                                                                             |
+| Test   | Mutations it must reject                                                                                                                                                                                    |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Caller | Branch or short-SHA ref; `secrets: inherit`; an extra secret; a write permission; an expression in `ci_workflow`; a missing or changed job timeout; an added checkout, cache, or artifact job; `CI` renamed |
+| Config | Missing file; excerpts on; another model; an added `policy` section; a missing, changed, or added limit; `version: 2`                                                                                       |
 
 Mocked tests cannot prove token scope, secret resolution, or publication. Only the
 rehearsal and live trials prove those. Because this is an L-sized change, a
@@ -354,6 +395,9 @@ with `gh run list --all --workflow dependabot-review-caller.yml`, and cancels ea
 with `gh run cancel <run-id>`. This also works if the rollback PR cannot merge.
 Afterwards they can revoke this repository's key, remove the three secrets, and
 remove this repository from the App.
+
+The deleted directory also holds `lockfile.test.ts`, which checks the lockfile
+whichever reviewer runs. Move it first to keep that check.
 
 Rehearse the deletion PR's changes on a local branch and run
 [the checks](#commands) before calling the rollback verified.
@@ -394,6 +438,9 @@ Mistral account without hitting its rate limits.
 [issue]: https://github.com/andrewpucci/andrewpucci.com/issues/316
 [parity]: https://github.com/andrewpucci/dependency-update-advisor/issues/28
 [pr326]: https://github.com/andrewpucci/andrewpucci.com/pull/326
+[pr330]: https://github.com/andrewpucci/andrewpucci.com/pull/330
+[pr340]: https://github.com/andrewpucci/andrewpucci.com/pull/340
 [r1]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/specs/SPEC-adoption-self.md
+[record]: https://github.com/andrewpucci/andrewpucci.com/issues/316#issuecomment-8234018211
 [retire]: https://github.com/andrewpucci/andrewpucci.com/issues/317
 [setup]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/adoption-setup.md
