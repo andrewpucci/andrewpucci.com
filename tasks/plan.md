@@ -137,7 +137,8 @@ amends an approved spec, or changes CI.
     `docs/dependabot-intelligent-review.md`.
   - Depends on: nothing.
 
-- [ ] **Task 7: Verify the adoption PR and its rollback (M)**
+- [x] **Task 7: Verify the adoption PR and its rollback (M)**
+  - Done 2026-12-29 UTC: [PR #329][pr329] merged with the config, caller, tests, and docs.
   - Acceptance: Tasks 4–6, the spec, and this plan are in one open PR based on
     current `main`. A fresh-context reviewer confirms the mutation results. The
     rollback works on a local branch: with the adoption files deleted and the docs
@@ -150,12 +151,14 @@ amends an approved spec, or changes CI.
 
 ### Checkpoint A: Ready to merge
 
-- [ ] Tasks 1–7 are complete, and `Run Tests` passes on the PR.
-- [ ] The maintainer approves and merges the adoption PR.
+- [x] Tasks 1–7 are complete, and `Run Tests` passes on the PR.
+- [x] The maintainer approves and merges the adoption PR.
 
 ### Phase 3: Go live
 
-- [ ] **Task 8: Prepare the trial PR and rehearse (M)**
+- [x] **Task 8: Prepare the trial PR and rehearse (M)**
+  - Done 2026-12-29 UTC: the rehearsal ran on [PR #330][pr330], which replaced #326, and wrote
+    nothing. Its evidence was incomplete until [PR #332][pr332] repaired the lockfile.
   - Acceptance: The trial PR has been rebased and `Run Tests` passes on its new head.
     The rehearsal meets every condition in the spec's Rollout step 3, and the shared
     App wrote nothing.
@@ -164,7 +167,9 @@ amends an approved spec, or changes CI.
   - Files: none.
   - Depends on: Checkpoint A.
 
-- [ ] **Task 9: Switch to the live pin (S)**
+- [x] **Task 9: Switch to the live pin (S)**
+  - Done 2026-12-29 UTC: [PR #333][pr333] switched to the live pin. Later re-pins fixed defects the
+    trials found; issue #316 lists each one.
   - Acceptance: One merged PR changes only the SHA in the caller, to
     `dc0a4683a06508e287bdbd0fe61200d925729032` or the first adopter's newer pin, with
     the choice recorded.
@@ -172,7 +177,8 @@ amends an approved spec, or changes CI.
   - Files: `.github/workflows/dependabot-review-caller.yml`.
   - Depends on: Task 8.
 
-- [ ] **Task 10: Prove a successful review (M)**
+- [x] **Task 10: Prove a successful review (M)**
+  - Done 2026-12-29 UTC: passed, and was repeated after each re-pin that restarted the trials.
   - Acceptance: The spec's Success row holds, including edit history for both
     comments, and the log names the live pin.
   - Verify: The spec's trial commands before and after the run.
@@ -181,19 +187,22 @@ amends an approved spec, or changes CI.
 
 ### Checkpoint B: Live and working
 
-- [ ] The maintainer reads the first live comment and agrees to continue. If it is
+- [x] The maintainer reads the first live comment and agrees to continue. If it is
       misleading, or the trial failed, follow the spec's failed-trial steps.
 
 ### Phase 4: Prove the failure paths
 
-- [ ] **Task 11: Prove that a stale run writes nothing (M)**
+- [x] **Task 11: Prove that a stale run writes nothing (M)**
+  - Done 2026-12-30 UTC: passed, and was repeated on the final pin.
   - Acceptance: The spec's Stale run row holds. The new head then shows `success`
     and the shared App's comment names it.
   - Verify: The spec's trial commands on both heads, before and after.
   - Files: none.
   - Depends on: Checkpoint B.
 
-- [ ] **Task 12: Prove the invalid-config failure, then revert (M)**
+- [x] **Task 12: Prove the invalid-config failure, then revert (M)**
+  - Done 2026-12-30 UTC: [PR #348][pr348] broke the config, the review failed as expected, and
+    [PR #349][pr349] restored it.
   - Acceptance: The spec's Invalid config and Revert rows hold. The revert PR is
     prepared before the broken config merges.
   - Verify: `npm audit` on `main` immediately before the merge; the trial commands;
@@ -237,4 +246,10 @@ needs its own yes.
 
 [issue]: https://github.com/andrewpucci/andrewpucci.com/issues/316
 [pr327]: https://github.com/andrewpucci/andrewpucci.com/pull/327
+[pr329]: https://github.com/andrewpucci/andrewpucci.com/pull/329
+[pr330]: https://github.com/andrewpucci/andrewpucci.com/pull/330
+[pr332]: https://github.com/andrewpucci/andrewpucci.com/pull/332
+[pr333]: https://github.com/andrewpucci/andrewpucci.com/pull/333
+[pr348]: https://github.com/andrewpucci/andrewpucci.com/pull/348
+[pr349]: https://github.com/andrewpucci/andrewpucci.com/pull/349
 [pr681]: https://github.com/andrewpucci/dependency-update-advisor/pull/681
