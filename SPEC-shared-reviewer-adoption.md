@@ -1,6 +1,7 @@
 # Spec: Adopt the Shared Dependabot Reviewer (R2) — V1
 
-**Status:** Approved for implementation — 2026-12-28.
+**Status:** Implemented — 2026-12-30. See the
+[adoption record][record].
 
 Implements [issue #316][issue]. It applies the shared [adoption contract][adoption]
 to this repository and adds only what is specific to it. Where the two overlap,
@@ -237,7 +238,9 @@ The config is:
      revision the first adopter ran. Its job always fails, by design.
    - Live: `dc0a4683a06508e287bdbd0fe61200d925729032`, the first adopter's pin on
      2026-12-28. If the first adopter has moved to a newer pin by then, that one
-     may be used instead; record which and why.
+     may be used instead; record which and why. Later pins fixed defects that the
+     trials found. The caller shows the live one, and the adoption record lists them
+     all with reasons.
 4. **Existing reviewer.** Do not change its workflow, scripts, App, or secrets.
 5. **License record.** Amend `SPEC-review-policy.md` to say that a changed license
    identifier produces `merge_with_followups` in the shared reviewer, and that the
@@ -316,6 +319,8 @@ CI run was `49597128891`, which can be rerun until 2027-01-14. If the PR has clo
 or the run has expired, use another open Dependabot PR, and record the choice. Keep
 the trial PR open until step 8.
 
+The trials used [#330][pr330] instead, the open production group when they ran.
+
 Dependabot sometimes closes a PR and opens a replacement instead of rebasing it. If
 that happens during a live trial, restart at step 5 on the replacement once it
 meets step 2's `Run Tests` condition, because it has no reviewed older head.
@@ -391,6 +396,9 @@ with `gh run cancel <run-id>`. This also works if the rollback PR cannot merge.
 Afterwards they can revoke this repository's key, remove the three secrets, and
 remove this repository from the App.
 
+The deleted directory also holds `lockfile.test.ts`, which checks the lockfile
+whichever reviewer runs. Move it first to keep that check.
+
 Rehearse the deletion PR's changes on a local branch and run
 [the checks](#commands) before calling the rollback verified.
 
@@ -430,7 +438,9 @@ Mistral account without hitting its rate limits.
 [issue]: https://github.com/andrewpucci/andrewpucci.com/issues/316
 [parity]: https://github.com/andrewpucci/dependency-update-advisor/issues/28
 [pr326]: https://github.com/andrewpucci/andrewpucci.com/pull/326
+[pr330]: https://github.com/andrewpucci/andrewpucci.com/pull/330
 [pr340]: https://github.com/andrewpucci/andrewpucci.com/pull/340
 [r1]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/specs/SPEC-adoption-self.md
+[record]: https://github.com/andrewpucci/andrewpucci.com/issues/316#issuecomment-8234018211
 [retire]: https://github.com/andrewpucci/andrewpucci.com/issues/317
 [setup]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/adoption-setup.md
