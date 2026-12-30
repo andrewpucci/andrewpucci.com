@@ -1,7 +1,7 @@
 # Spec: Adopt the Shared Dependabot Reviewer (R2) — V1
 
-**Status:** Implemented — 2026-12-30. The adoption record is on
-[issue #316][issue].
+**Status:** Implemented — 2026-12-30. See the
+[adoption record][record].
 
 Implements [issue #316][issue]. It applies the shared [adoption contract][adoption]
 to this repository and adds only what is specific to it. Where the two overlap,
@@ -441,5 +441,6 @@ Mistral account without hitting its rate limits.
 [pr330]: https://github.com/andrewpucci/andrewpucci.com/pull/330
 [pr340]: https://github.com/andrewpucci/andrewpucci.com/pull/340
 [r1]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/specs/SPEC-adoption-self.md
+[record]: https://github.com/andrewpucci/andrewpucci.com/issues/316#issuecomment-8234018211
 [retire]: https://github.com/andrewpucci/andrewpucci.com/issues/317
 [setup]: https://github.com/andrewpucci/dependency-update-advisor/blob/main/docs/adoption-setup.md

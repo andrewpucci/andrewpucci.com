@@ -211,7 +211,8 @@ amends an approved spec, or changes CI.
     `.github/actions-scripts/shared-dependabot-review/config.test.ts`.
   - Depends on: Task 11.
 
-- [ ] **Task 13: Leave a current review and record the adoption (S)**
+- [x] **Task 13: Leave a current review and record the adoption (S)**
+  - Done 2026-12-30 UTC: the [adoption record][record] is on issue #316.
   - Acceptance: Both reviewers' comments and the status name the trial PR's current
     head. The record on issue #316 has everything in the spec's requirement 7, and
     contains no secret, raw payload, or private link.
@@ -223,7 +224,8 @@ amends an approved spec, or changes CI.
 
 ### Checkpoint C: Complete
 
-- [ ] All of the spec's success criteria hold.
+- [x] All of the spec's success criteria hold. `.github/dependabot.yml` changed only
+      through unrelated upgrades, #327 and #337.
 - [ ] The maintainer closes issue #316. Only then may the next adopter start.
 
 ## Risks and Mitigations
@@ -253,3 +255,4 @@ needs its own yes.
 [pr348]: https://github.com/andrewpucci/andrewpucci.com/pull/348
 [pr349]: https://github.com/andrewpucci/andrewpucci.com/pull/349
 [pr681]: https://github.com/andrewpucci/dependency-update-advisor/pull/681
+[record]: https://github.com/andrewpucci/andrewpucci.com/issues/316#issuecomment-8234018211
